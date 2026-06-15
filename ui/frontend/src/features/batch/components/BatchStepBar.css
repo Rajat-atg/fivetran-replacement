@@ -1,0 +1,7 @@
+/* ─── BatchStepBar Styles ─────────────────────────────────── */
+/* Styles are inherited from global batch.css */
+
+/* Wrapper for each step item (node + connector) */
+.batch-step-item {
+  display: contents; /* Makes the wrapper transparent to flexbox */
+}

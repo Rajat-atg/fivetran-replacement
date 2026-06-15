@@ -1,0 +1,61 @@
+{
+  "tables": {
+    "extraction": {
+      "table_name": "extraction_details",
+      "columns": "EXTRACTION_ID,CONNECTION_ID,ACTIVE,DATABASE_NAME,TABLE_NAME,HEADER,COLUMN_LIST,ADDITIONAL_CONDITION,LOAD_TYPE,PASS_THROUGH_QUERY,INCREMENTAL_COLUMN,INCREMENTAL_VALUE,CASTING_FROM,CASTING_TO,OUTPUT_PATH,FILENAME,FILE_DELIMITER,PARTITION_COLUMN,HINT,CREATED_DATE,CREATED_BY,MODIFIED_DATE,MODIFIED_BY"
+    },
+    "connection": {
+      "table_name": "connection_details",
+      "columns": "CONNECTION_ID,SYSTEM,CONNECTION_STRING,USERNAME,PASSWORD_FILE"
+    },
+    "audit": {
+      "table_name": "audit_details",
+      "columns": "FILE_ID,SOURCE_SYSTEM,DATABASE_NAME,TABLE_NAME,FILENAME,TIMESTAMP,SOURCE_QUERY,ERROR_CHECK,RECORD_COUNT,PUSHED_TO_FS,PUSHED_TO_ERR_DIR,ERROR,SHA256,CREATED_DATE,MODIFIED_DATE,MODIFIED_BY"
+    },
+    "excel": {
+      "table_name": "excel_validation",
+      "columns": "EXCEL_NAME,SHEET_NAME,COLUMN_NAMES,ACTIVE,OUTPUT_PATH,CREATED_DATE,CREATED_BY,MODIFIED_DATE,MODIFIED_BY"
+    },
+    "trigger_process": {
+      "table_name": "trigger_process",
+      "columns": "JOB_NAME,EXECUTION_DATE,EXTRACTION_ID"
+    }
+  },
+  "source_system": {
+    "oracle": {
+      "username": "f_extraction",
+      "password": "/home/f_extraction-d/secret/dlexd.enc",
+      "hostname": "ohcirora7t.ameritas.com:1521",
+      "service": "dlexd",
+      "table_space": "f_extraction"
+    },
+    "sql_server": {
+      "driver": "",
+      "server": "",
+      "database": "",
+      "uid": "",
+      "pwd": ""
+    }
+  },
+  "directory": {
+    "inbound": "/opt/devdl/DataIngestion/INBOUND/",
+    "outbound": "/opt/devdl/DataIngestion/INBOUND/",
+    "error": "/opt/devdl/ALM/error/",
+    "temp": "/opt/devdl/ALM/tmp/",
+    "excel": "/opt/devdl/ALM/Manual/",
+    "control_files_precision": "/home/f_extraction-d/control_files/precision/"
+  },
+  "encryption": {
+    "key": "/home/f_extraction-d/keys/encryption_key.txt"
+  },
+  "files": {
+    "default_delimiter": "|"
+  },
+  "control_files": {
+    "job_name": {
+      "commercial_mortgages_pledged": {
+        "extraction_id": "15,16,17"
+      }
+    }
+  }
+}

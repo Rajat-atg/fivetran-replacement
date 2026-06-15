@@ -1,0 +1,88 @@
+/* .item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 9px var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: all var(--transition-duration);
+  margin-bottom: 2px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  user-select: none;
+}
+
+.item.collapsed {
+  padding: 9px;
+  justify-content: center;
+}
+
+.item:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary-hover);
+}
+
+.item.active {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--text-active);
+  font-weight: var(--font-weight-bold);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.item.active .icon {
+  color: var(--icon-color-active);
+}
+
+.label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.item.indented {
+  padding-left: 30px;
+} */
+
+
+/* NavItem.module.css
+   Composes shared patterns from mixins.
+   Only truly unique rules live here.
+*/
+
+.item {
+  composes: navRow from '@/styles/mixins.module.css';
+}
+
+.active {
+  composes: navRowActive from '@/styles/mixins.module.css';
+}
+
+.collapsed {
+  composes: navRowCollapsed from '@/styles/mixins.module.css';
+}
+
+.icon {
+  composes: icon from '@/styles/mixins.module.css';
+}
+
+.iconActive {
+  composes: iconActive from '@/styles/mixins.module.css';
+}
+
+.label {
+  composes: navLabel from '@/styles/mixins.module.css';
+}
+
+/* ── Unique to NavItem only ── */
+.indented {
+  padding-left: 30px;
+}

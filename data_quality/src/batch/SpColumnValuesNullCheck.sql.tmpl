@@ -1,0 +1,160 @@
+CREATE OR REPLACE PROCEDURE `{project_id}.{dq_dataset}.SpColumnValuesNullCheck`(
+  v_parameters    STRING,
+  OUT o_status        STRING,
+  OUT o_rows_checked  INT64,
+  OUT o_rows_failed   INT64,
+  OUT o_pass_rate     FLOAT64,
+  OUT o_status_msg    STRING,
+  OUT o_execution_ms  INT64,
+  OUT o_view_name     STRING
+)
+BEGIN
+  DECLARE message STRING;
+  DECLARE failed_record_count INT64 DEFAULT 0;
+  DECLARE status STRING DEFAULT 'SUCCESS';
+  DECLARE sql_command, sql_command1 STRING;
+  DECLARE sql_command_view STRING;
+  DECLARE filter_value STRING;
+  DECLARE column_name STRING;
+  DECLARE filter_condition STRING;
+  DECLARE query_result, query_result1 INT64;
+  DECLARE No_of_Rows_Processed INT64;
+  DECLARE is_view_created BOOL DEFAULT FALSE;
+  DECLARE column_params ARRAY<STRUCT<column_name STRING>>;
+  DECLARE i INT64 DEFAULT 0;
+  DECLARE num_columns INT64;
+  DECLARE full_parameters STRING DEFAULT '';
+  DECLARE new_columns_json STRING;
+  DECLARE view_name STRING DEFAULT NULL;
+
+  DECLARE start_time TIMESTAMP;
+  DECLARE end_time TIMESTAMP;
+  DECLARE execution_ms INT64;
+
+  -- Initialise OUT params to safe defaults
+  SET o_status       = 'ERROR';
+  SET o_rows_checked = NULL;
+  SET o_rows_failed  = NULL;
+  SET o_pass_rate    = NULL;
+  SET o_status_msg   = NULL;
+  SET o_execution_ms = NULL;
+  SET o_view_name    = NULL;
+
+  BEGIN
+    SET start_time = CURRENT_TIMESTAMP();
+    SET filter_condition = JSON_EXTRACT_SCALAR(v_parameters, '$.filter_condition');
+    SET filter_value     = JSON_EXTRACT_SCALAR(v_parameters, '$.filter_value');
+
+    -- Normalise single-column shorthand to "columns" array
+    IF JSON_EXTRACT(v_parameters, '$.columns') IS NULL THEN
+      IF JSON_EXTRACT_SCALAR(v_parameters, '$.column_name') IS NOT NULL THEN
+        SET new_columns_json = FORMAT('[{"column_name": "%s"}]',
+            JSON_EXTRACT_SCALAR(v_parameters, '$.column_name'));
+        SET v_parameters = FORMAT('%s, "columns": %s}',
+            LEFT(v_parameters, LENGTH(v_parameters) - 1), new_columns_json);
+      ELSE
+        SET message = 'No column information found in JSON parameters.';
+      END IF;
+    END IF;
+
+    SET column_params = ARRAY(
+      SELECT AS STRUCT JSON_EXTRACT_SCALAR(column, '$.column_name') AS column_name
+      FROM UNNEST(JSON_EXTRACT_ARRAY(v_parameters, '$.columns')) AS column
+    );
+    SET num_columns = ARRAY_LENGTH(column_params);
+
+    WHILE i < num_columns DO
+      SET column_name = column_params[SAFE_OFFSET(i)].column_name;
+
+      -- Count nulls
+      SET sql_command = FORMAT(
+        "SELECT COUNT(*) FROM `%s.%s.%s` WHERE %s IS NULL",
+        JSON_EXTRACT_SCALAR(v_parameters, '$.project_id'),
+        JSON_EXTRACT_SCALAR(v_parameters, '$.database_name'),
+        JSON_EXTRACT_SCALAR(v_parameters, '$.table_name'),
+        column_name
+      );
+      IF filter_condition IS NOT NULL AND filter_value IS NOT NULL
+         AND filter_condition != '' AND filter_value != '' THEN
+        IF JSON_EXTRACT_SCALAR(v_parameters, '$.column_data_type') = 'INT64' THEN
+          SET sql_command = FORMAT('%s AND %s %d', sql_command, filter_condition, CAST(filter_value AS INT64));
+        ELSE
+          SET sql_command = FORMAT("%s AND %s '%s'", sql_command, filter_condition, filter_value);
+        END IF;
+      END IF;
+      EXECUTE IMMEDIATE sql_command INTO query_result;
+      SET failed_record_count = query_result;
+
+      -- Total row count
+      SET sql_command1 = FORMAT(
+        "SELECT COUNT(*) FROM `%s.%s.%s`",
+        JSON_EXTRACT_SCALAR(v_parameters, '$.project_id'),
+        JSON_EXTRACT_SCALAR(v_parameters, '$.database_name'),
+        JSON_EXTRACT_SCALAR(v_parameters, '$.table_name')
+      );
+      EXECUTE IMMEDIATE sql_command1 INTO query_result1;
+      SET No_of_Rows_Processed = query_result1;
+
+      IF failed_record_count > 0 THEN
+        SET status = 'FAILURE';
+
+        -- Create a view of failed records; name is unique per run via UUID
+        SET view_name = FORMAT('{dq_dataset}.VwNullCheck_%s_%s',
+            column_name,
+            REGEXP_REPLACE(GENERATE_UUID(), '-', ''));
+
+        SET sql_command_view = FORMAT(
+          "CREATE OR REPLACE VIEW `{project_id}.%s` AS SELECT *, CURRENT_DATE AS updated_dt FROM `%s.%s.%s` WHERE %s IS NULL",
+          view_name,
+          JSON_EXTRACT_SCALAR(v_parameters, '$.project_id'),
+          JSON_EXTRACT_SCALAR(v_parameters, '$.database_name'),
+          JSON_EXTRACT_SCALAR(v_parameters, '$.table_name'),
+          column_name
+        );
+        IF filter_condition IS NOT NULL AND filter_value IS NOT NULL
+           AND filter_condition != '' AND filter_value != '' THEN
+          IF JSON_EXTRACT_SCALAR(v_parameters, '$.column_data_type') = 'INT64' THEN
+            SET sql_command_view = FORMAT('%s AND %s %d', sql_command_view, filter_condition, CAST(filter_value AS INT64));
+          ELSE
+            SET sql_command_view = FORMAT("%s AND %s '%s'", sql_command_view, filter_condition, filter_value);
+          END IF;
+        END IF;
+        EXECUTE IMMEDIATE sql_command_view;
+        SET is_view_created = TRUE;
+      ELSE
+        SET status = 'SUCCESS';
+        SET is_view_created = FALSE;
+      END IF;
+
+      IF message IS NULL OR LENGTH(TRIM(message)) = 0 THEN
+        SET message = 'Procedure completed successfully.';
+      END IF;
+
+      SET i = i + 1;
+    END WHILE;
+
+    SET end_time    = CURRENT_TIMESTAMP();
+    SET execution_ms = TIMESTAMP_DIFF(end_time, start_time, MILLISECOND);
+
+    -- Populate all OUT params
+    SET o_status       = status;
+    SET o_rows_checked = No_of_Rows_Processed;
+    SET o_rows_failed  = failed_record_count;
+    SET o_pass_rate    = ROUND(SAFE_DIVIDE(No_of_Rows_Processed - failed_record_count, No_of_Rows_Processed) * 100, 2);
+    SET o_status_msg   = message;
+    SET o_execution_ms = execution_ms;
+    SET o_view_name    = view_name;
+
+  EXCEPTION WHEN ERROR THEN
+    SET end_time     = CURRENT_TIMESTAMP();
+    SET execution_ms = TIMESTAMP_DIFF(end_time, start_time, MILLISECOND);
+
+    SET o_status       = 'ERROR';
+    SET o_rows_checked = No_of_Rows_Processed;
+    SET o_rows_failed  = failed_record_count;
+    SET o_pass_rate    = NULL;
+    SET o_status_msg   = @@ERROR.message;
+    SET o_execution_ms = execution_ms;
+    SET o_view_name    = NULL;
+  END;
+END;

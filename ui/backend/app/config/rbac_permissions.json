@@ -1,0 +1,70 @@
+[
+  {
+    "role": "admin",
+    "capabilities": [
+      "pipeline.read", "pipeline.write", "pipeline.execute",
+      "batch.read", "batch.write", "batch.execute",
+      "dq.read", "dq.write", "dq.execute",
+      "alerts.read", "alerts.write",
+      "deployment.read", "deployment.write",
+      "platform.read", "platform.write",
+      "env.read", "env.write",
+      "storage.read", "storage.write",
+      "schema.write",
+      "validation.execute",
+      "audit.read"
+    ]
+  },
+  {
+    "role": "developer",
+    "capabilities": [
+      "pipeline.read", "pipeline.write", "pipeline.execute",
+      "batch.read", "batch.write", "batch.execute",
+      "dq.read", "dq.write", "dq.execute",
+      "alerts.read", "alerts.write",
+      "deployment.read",
+      "env.read", "env.write",
+      "storage.read",
+      "validation.execute",
+      "audit.read",
+       "platform.read", "platform.write"
+    ]
+  },
+  {
+    "role": "operator",
+    "capabilities": [
+      "pipeline.read", "pipeline.execute",
+      "batch.read", "batch.execute",
+      "dq.read", "dq.execute",
+      "alerts.read",
+      "deployment.read",
+      "env.read",
+      "storage.read",
+      "validation.execute"
+    ]
+  },
+  {
+    "role": "viewer",
+    "capabilities": [
+      "pipeline.read",
+      "batch.read",
+      "dq.read",
+      "alerts.read",
+      "deployment.read",
+      "platform.read",
+      "env.read",
+      "storage.read",
+      "audit.read"
+    ]
+  },
+  {
+    "role": "auditor",
+    "capabilities": [
+      "pipeline.read",
+      "batch.read",
+      "dq.read",
+      "deployment.read",
+      "audit.read"
+    ]
+  }
+]

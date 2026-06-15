@@ -1,0 +1,123 @@
+CREATE OR REPLACE PROCEDURE `{project_id}.{dq_dataset}.SpTableUniqueCheck`(
+  v_parameters    STRING,
+  OUT o_status        STRING,
+  OUT o_rows_checked  INT64,
+  OUT o_rows_failed   INT64,
+  OUT o_pass_rate     FLOAT64,
+  OUT o_status_msg    STRING,
+  OUT o_execution_ms  INT64,
+  OUT o_view_name     STRING
+)
+BEGIN
+  DECLARE message STRING;
+  DECLARE failed_record_count INT64 DEFAULT 0;
+  DECLARE status STRING DEFAULT 'SUCCESS';
+  DECLARE sql_command, sql_command1 STRING;
+  DECLARE project_id, table_database, table_name, column_name STRING;
+  DECLARE query_result INT64;
+  DECLARE col_name_array ARRAY<STRING>;
+  DECLARE column_types ARRAY<STRING>;
+  DECLARE i INT64 DEFAULT 0;
+  DECLARE total_records INT64;
+  DECLARE No_of_Rows_Processed INT64;
+  DECLARE is_view_created BOOL DEFAULT FALSE;
+  DECLARE column_type STRING;
+  DECLARE view_name STRING DEFAULT NULL;
+
+  DECLARE start_time TIMESTAMP;
+  DECLARE end_time TIMESTAMP;
+  DECLARE execution_ms INT64;
+
+  -- Initialise OUT params to safe defaults
+  SET o_status       = 'ERROR';
+  SET o_rows_checked = NULL;
+  SET o_rows_failed  = NULL;
+  SET o_pass_rate    = NULL;
+  SET o_status_msg   = NULL;
+  SET o_execution_ms = NULL;
+  SET o_view_name    = NULL;
+
+  BEGIN
+    SET start_time    = CURRENT_TIMESTAMP();
+    SET project_id    = JSON_EXTRACT_SCALAR(v_parameters, '$.project_id');
+    SET table_database = JSON_EXTRACT_SCALAR(v_parameters, '$.database_name');
+    SET table_name    = JSON_EXTRACT_SCALAR(v_parameters, '$.table_name');
+
+    -- Fetch column names and types from INFORMATION_SCHEMA
+    SET sql_command = FORMAT("""
+      SELECT ARRAY_AGG(column_name ORDER BY ordinal_position),
+             ARRAY_AGG(data_type  ORDER BY ordinal_position)
+      FROM `%s.%s.INFORMATION_SCHEMA.COLUMNS`
+      WHERE table_name = '%s'
+    """, project_id, table_database, table_name);
+    EXECUTE IMMEDIATE sql_command INTO col_name_array, column_types;
+
+    -- Total row count
+    SET sql_command = FORMAT("SELECT COUNT(*) FROM `%s.%s.%s`", project_id, table_database, table_name);
+    EXECUTE IMMEDIATE sql_command INTO total_records;
+    SET No_of_Rows_Processed = total_records;
+
+    IF total_records > 0 THEN
+      WHILE i < ARRAY_LENGTH(col_name_array) DO
+        SET column_name = col_name_array[ORDINAL(i + 1)];
+        SET column_type = column_types[ORDINAL(i + 1)];
+
+        -- Backtick-escape for column names with spaces / special characters
+        SET column_name = FORMAT("`%s`", column_name);
+
+        IF column_type IN ('STRING', 'BYTES', 'DATE', 'DATETIME', 'TIME', 'TIMESTAMP',
+                           'NUMERIC', 'BIGNUMERIC', 'FLOAT64', 'INT64') THEN
+          SET sql_command = FORMAT("""
+            SELECT COUNT(*) FROM (
+              SELECT %s, COUNT(*)
+              FROM `%s.%s.%s`
+              GROUP BY %s
+              HAVING COUNT(*) > 1
+            ) AS duplicate_check
+          """, column_name, project_id, table_database, table_name, column_name);
+          EXECUTE IMMEDIATE sql_command INTO query_result;
+          SET failed_record_count = failed_record_count + query_result;
+        END IF;
+
+        SET i = i + 1;
+      END WHILE;
+
+      IF failed_record_count > 0 THEN
+        SET status = 'FAILURE';
+      ELSE
+        SET status = 'SUCCESS';
+      END IF;
+    ELSE
+      SET message = CONCAT('The ', table_database, '.', table_name, ' row count is 0.');
+      SET status  = 'FAILURE';
+    END IF;
+
+    IF message IS NULL OR LENGTH(TRIM(message)) = 0 THEN
+      SET message = 'Procedure completed successfully.';
+    END IF;
+
+    SET end_time     = CURRENT_TIMESTAMP();
+    SET execution_ms = TIMESTAMP_DIFF(end_time, start_time, MILLISECOND);
+
+    -- Populate all OUT params
+    SET o_status       = status;
+    SET o_rows_checked = No_of_Rows_Processed;
+    SET o_rows_failed  = failed_record_count;
+    SET o_pass_rate    = ROUND(SAFE_DIVIDE(No_of_Rows_Processed - failed_record_count, No_of_Rows_Processed) * 100, 2);
+    SET o_status_msg   = message;
+    SET o_execution_ms = execution_ms;
+    SET o_view_name    = view_name;
+
+  EXCEPTION WHEN ERROR THEN
+    SET end_time     = CURRENT_TIMESTAMP();
+    SET execution_ms = TIMESTAMP_DIFF(end_time, start_time, MILLISECOND);
+
+    SET o_status       = 'ERROR';
+    SET o_rows_checked = No_of_Rows_Processed;
+    SET o_rows_failed  = failed_record_count;
+    SET o_pass_rate    = NULL;
+    SET o_status_msg   = @@ERROR.message;
+    SET o_execution_ms = execution_ms;
+    SET o_view_name    = NULL;
+  END;
+END;

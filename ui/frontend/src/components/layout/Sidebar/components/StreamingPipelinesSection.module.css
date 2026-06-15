@@ -1,0 +1,79 @@
+/* StreamingPipelinesSection.module.css
+   Identical structure to BatchPipelinesSection.
+   Composes from mixins — submenu layout is unique.
+*/
+
+.parent {
+  composes: navRow from '@/styles/mixins.module.css';
+}
+
+.parentActive {
+  composes: navRowActive from '@/styles/mixins.module.css';
+}
+
+.parentCollapsed {
+  composes: navRowCollapsed from '@/styles/mixins.module.css';
+}
+
+.icon {
+  composes: icon from '@/styles/mixins.module.css';
+}
+
+.label {
+  composes: navLabel from '@/styles/mixins.module.css';
+}
+
+.chevron {
+  composes: iconMuted from '@/styles/mixins.module.css';
+}
+
+.item {
+  composes: subItem from '@/styles/mixins.module.css';
+}
+
+.itemActive {
+  composes: subItemActive from '@/styles/mixins.module.css';
+}
+
+.submenuWrap {
+  composes: submenuWrap from '@/styles/mixins.module.css';
+}
+
+/* ── Unique to StreamingPipelinesSection — submenu layout ── */
+.wrapper {
+  position: relative;
+}
+
+.submenu {
+  display: flex;
+  flex-direction: row;
+  padding: 4px 0 4px var(--spacing-md);
+}
+
+.line {
+  width: 1px;
+  background: var(--sidebar-border-light);
+  border-radius: 1px;
+  margin: 2px var(--spacing-sm) 2px 8px;
+  flex-shrink: 0;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1px;
+}
+
+.itemIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.itemLabel {
+  flex: 1;
+  white-space: nowrap;
+}

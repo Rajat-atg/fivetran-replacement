@@ -1,0 +1,23 @@
+/* ─── Login Page Specific Styles ─────────────────────────────── */
+
+.login-error-alert {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.login-okta-button {
+  margin-top: 12px;
+}
+
+.login-icon {
+  flex-shrink: 0;
+}
+
+.login-sa-input {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+}
+
+.db-footer-text + .db-footer-text {
+  margin-top: 8px;
+}

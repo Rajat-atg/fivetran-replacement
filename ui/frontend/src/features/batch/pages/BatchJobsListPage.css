@@ -1,0 +1,254 @@
+/* ─── BatchJobsListPage Layout ────────────────────────────── */
+.batch-jobs-list-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+.batch-jobs-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.batch-jobs-list-header-left {
+  flex: 1;
+}
+
+.batch-jobs-list-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.batch-jobs-list-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ─── Loading State ───────────────────────────────────────── */
+.batch-jobs-list-loading {
+  text-align: center;
+  padding: 48px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+}
+
+.batch-jobs-list-spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.batch-jobs-list-loading p {
+  margin-top: 16px;
+  color: var(--text-secondary);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Error State ─────────────────────────────────────────── */
+.batch-jobs-list-error {
+  padding: 24px;
+  background: rgba(163, 45, 45, 0.1);
+  border: 1px solid rgba(163, 45, 45, 0.3);
+  border-radius: 8px;
+  color: var(--color-error);
+  margin-bottom: 16px;
+}
+
+/* ─── Environment Selector ────────────────────────────────── */
+.batch-jobs-list-env-selector {
+  padding: 16px 24px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.batch-jobs-list-env-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.batch-jobs-list-env-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.batch-jobs-list-env-select:focus {
+  border-color: var(--primary-color);
+}
+
+/* ─── Empty State ─────────────────────────────────────────── */
+.batch-jobs-list-empty {
+  text-align: center;
+  padding: 64px 24px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+}
+
+.batch-jobs-list-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.batch-jobs-list-empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.batch-jobs-list-empty-subtitle {
+  color: var(--text-secondary);
+  margin: 0 0 24px 0;
+}
+
+/* ─── Jobs Grid ───────────────────────────────────────────── */
+.batch-jobs-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── Job Card ────────────────────────────────────────────── */
+.batch-jobs-list-card {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.batch-jobs-list-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.batch-jobs-list-card-header {
+  margin-bottom: 16px;
+}
+
+.batch-jobs-list-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.batch-jobs-list-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.batch-jobs-list-card-status {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.batch-jobs-list-card-status.active {
+  background: rgba(52, 168, 83, 0.15);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.batch-jobs-list-card-status.inactive {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.batch-jobs-list-card-state {
+  padding: 4px 12px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-transform: capitalize;
+}
+
+/* ─── Card Info ───────────────────────────────────────────── */
+.batch-jobs-list-card-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.batch-jobs-list-card-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.batch-jobs-list-card-info-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.batch-jobs-list-card-info-value {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.batch-jobs-list-card-info-value.success {
+  color: var(--color-success);
+}
+
+/* ─── Card Actions ────────────────────────────────────────── */
+.batch-jobs-list-card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .batch-jobs-list-page {
+    padding: 16px;
+  }
+
+  .batch-jobs-list-header {
+    flex-direction: column;
+  }
+
+  .batch-jobs-list-card-info {
+    grid-template-columns: 1fr;
+  }
+
+  .batch-jobs-list-card-actions {
+    flex-direction: column;
+  }
+}

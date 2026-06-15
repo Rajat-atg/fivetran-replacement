@@ -1,0 +1,7 @@
+apache-beam[gcp]==2.68.0
+boto3
+google-cloud-bigquery==3.19.0
+google-cloud-pubsub==2.21.1
+google-cloud-secret-manager==2.20.0
+psycopg2-binary==2.9.9
+setuptools==70.0.0

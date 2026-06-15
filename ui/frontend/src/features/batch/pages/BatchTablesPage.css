@@ -1,0 +1,191 @@
+/* BatchTablesPage.css */
+
+.batch-schema-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.batch-schema-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.batch-schema-title {
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+.batch-schema-count {
+  margin-left: auto;
+  margin-right: 1rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.batch-schema-icon-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.batch-schema-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.batch-schema-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.batch-schema-collapse-icon {
+  color: rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease;
+  margin-left: 0.5rem;
+}
+
+.batch-schema-collapse-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.batch-schema-settings {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1rem;
+  flex-wrap: wrap;
+}
+
+.batch-schema-source-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.batch-schema-target-input {
+  width: 190px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+}
+
+.batch-schema-staging-label {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.batch-schema-tables-container {
+  margin-bottom: 1rem;
+}
+
+.batch-table-row {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  margin-left: 1rem;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.batch-table-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.batch-table-row.selected {
+  background: rgba(26, 115, 232, 0.15);
+}
+
+.batch-table-name {
+  font-weight: 500;
+}
+
+.batch-table-load-type {
+  margin-left: 0.75rem;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  opacity: 0.8;
+}
+
+.batch-table-rows {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-right: 1rem;
+}
+
+.batch-table-settings-btn {
+  padding: 0.25rem;
+}
+
+.batch-table-settings-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.batch-schema-tab {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+.batch-schema-tab.active {
+  background: rgba(26, 115, 232, 0.15);
+  border-bottom-color: #1a73e8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.batch-schema-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.batch-schema-tabs-container {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.batch-tables-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.batch-tables-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.batch-tables-selected-count {
+  align-self: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+}

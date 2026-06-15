@@ -1,0 +1,145 @@
+/* ── Pipeline Selection Page ─────────────────────────────── */
+
+.db-selection-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 48px 24px;
+  background-color: transparent;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.db-selection-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.db-selection-title {
+  color: var(--text-primary) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+  letter-spacing: -0.3px;
+}
+
+.db-selection-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 480px;
+  display: block;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Card Grid ───────────────────────────────────────────── */
+
+.db-selection-cards {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ── Individual Card ─────────────────────────────────────── */
+
+.db-selection-card {
+  width: 380px;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: 16px !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.db-selection-card .ant-card-body {
+  padding: 36px 28px 32px !important;
+  text-align: center;
+}
+
+/* Hover on any card */
+.db-selection-card:hover {
+  transform: translateY(-5px);
+  border-color: #4e8ef7 !important;
+  box-shadow: 0 0 0 1px rgba(78, 142, 247, 0.3), 0 8px 32px rgba(78, 142, 247, 0.25), 0 12px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ── Icon Box ────────────────────────────────────────────── */
+
+.db-selection-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  margin: 0 auto 24px;
+  font-size: 32px;
+}
+
+/* Batch icon – blue tinted box */
+.db-selection-card-icon.batch-icon {
+  /* background: rgba(62, 110, 210, 0.25); */
+  /* color: #5b9cf6; */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Stream icon – neutral dark box */
+.db-selection-card-icon.stream-icon {
+  /* background: rgba(255, 255, 255, 0.06); */
+  /* color: #a0aec0; */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── Card Text ───────────────────────────────────────────── */
+
+.db-selection-card-title {
+  color: var(--text-primary) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin-bottom: 12px !important;
+}
+
+.db-selection-card-desc {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.7;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ── Feature Bullet List ─────────────────────────────────── */
+
+.db-selection-card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.db-selection-card-features li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.db-selection-card-features li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #4e8ef7;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Bullet dots are grey for non-selected card */
+.db-selection-card:not(.selected) .db-selection-card-features li::before {
+  color: #555f72;
+}

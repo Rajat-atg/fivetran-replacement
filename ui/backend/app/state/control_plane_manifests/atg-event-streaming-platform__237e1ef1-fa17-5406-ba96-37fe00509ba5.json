@@ -1,0 +1,320 @@
+{
+  "control_plane_runtime_config": {
+    "composer_airflow_url": {
+      "description": "Cloud Composer Airflow web server URL for this environment",
+      "value": "https://6f0bf59d274849c4b8a51f2ed48d781c-dot-asia-south1.composer.googleusercontent.com"
+    },
+    "composer_dags_bucket": {
+      "description": "Cloud Composer DAGs GCS bucket prefix for this environment",
+      "value": "gs://asia-south1-batch-airflow-d3634e17-bucket/dags"
+    },
+    "small_extractor_cf_url": {
+      "description": "Small-table extractor Cloud Function URL for this environment",
+      "value": "https://batch-small-extractor-s4at6qpafa-el.a.run.app"
+    }
+  },
+  "env_id": "237e1ef1-fa17-5406-ba96-37fe00509ba5",
+  "env_name": "dev",
+  "gcp_project_id": "atg-event-streaming-platform",
+  "platform_config": {
+    "alerting_cf_url": {
+      "config_type": "url",
+      "description": "Alerting Cloud Function URL",
+      "value": "https://alerting-fn-atg-eve-str-s4at6qpafa-el.a.run.app"
+    },
+    "alerting_from_email": {
+      "config_type": "email",
+      "description": "Sender address used by the alerting Cloud Function",
+      "value": "atg-eve-str-alerts@atgeirsolutions.com"
+    },
+    "alerting_smtp_host_secret_id": {
+      "config_type": "resource_id",
+      "description": "Secret Manager secret ID containing the alerting SMTP host",
+      "value": "atg-eve-str-smtp-host"
+    },
+    "alerting_smtp_password_secret_id": {
+      "config_type": "resource_id",
+      "description": "Secret Manager secret ID containing the alerting SMTP password",
+      "value": "atg-eve-str-smtp-password"
+    },
+    "alerting_smtp_user_secret_id": {
+      "config_type": "resource_id",
+      "description": "Secret Manager secret ID containing the alerting SMTP user",
+      "value": "atg-eve-str-smtp-user"
+    },
+    "api_gateway_region": {
+      "config_type": "string",
+      "description": "API Gateway region. Backend Cloud Functions and Cloud Run services keep the top-level manifest region.",
+      "value": "asia-northeast1"
+    },
+    "api_gateway_url": {
+      "config_type": "url",
+      "description": "API Gateway base URL",
+      "value": "https://atg-eve-str-pipe-platform-gw-8mpfxl0w.an.gateway.dev"
+    },
+    "batch_dataflow_region": {
+      "config_type": "string",
+      "description": "Default Dataflow region for batch DAGs",
+      "value": "asia-south1"
+    },
+    "batch_dataflow_template_gcs_path": {
+      "config_type": "resource_id",
+      "description": "Batch JDBC-to-BigQuery Dataflow template GCS path",
+      "value": "gs://atg-event-streaming-source-code/dataflow-templates/batch/metadata.json"
+    },
+    "batch_jump_host_allowed_ssh_cidrs": {
+      "config_type": "string",
+      "description": "Allowed SSH CIDRs for the shared managed batch bastion security group",
+      "value": "0.0.0.0/0"
+    },
+    "batch_jump_host_control_plane_role_arn": {
+      "config_type": "resource_id",
+      "description": "Managed batch bastion control-plane AWS role ARN",
+      "value": "arn:aws:iam::905418319372:role/Optional-repair-or-provision-role"
+    },
+    "batch_jump_host_network_region": {
+      "config_type": "resource_id",
+      "description": "Managed batch bastion AWS region",
+      "value": "ap-south-1"
+    },
+    "batch_jump_host_security_group_id": {
+      "config_type": "resource_id",
+      "description": "Managed batch bastion security group ID",
+      "value": "sg-05333da2ae9a42918"
+    },
+    "batch_jump_host_security_group_name": {
+      "config_type": "string",
+      "description": "Managed batch bastion security group name",
+      "value": "extfr-batch-bastion-dev-sg"
+    },
+    "batch_jump_host_subnet_cidr": {
+      "config_type": "string",
+      "description": "Managed batch bastion subnet CIDR",
+      "value": "10.0.0.0/28"
+    },
+    "batch_jump_host_subnet_id": {
+      "config_type": "resource_id",
+      "description": "Managed batch bastion subnet ID",
+      "value": "subnet-043d8a9f6484b5bf1"
+    },
+    "batch_jump_host_subnet_name": {
+      "config_type": "string",
+      "description": "Managed batch bastion subnet name",
+      "value": "extfr-batch-bastion-dev-public"
+    },
+    "batch_jump_host_vpc_id": {
+      "config_type": "resource_id",
+      "description": "Managed batch bastion AWS VPC ID",
+      "value": "vpc-01165fd646dbcabae"
+    },
+    "batch_machine_type": {
+      "config_type": "string",
+      "description": "Default machine type for batch Dataflow workers",
+      "value": "n2-standard-4"
+    },
+    "batch_max_workers": {
+      "config_type": "string",
+      "description": "Default max worker count for batch Dataflow jobs",
+      "value": "10"
+    },
+    "batch_num_workers": {
+      "config_type": "string",
+      "description": "Default initial worker count for batch Dataflow jobs",
+      "value": "2"
+    },
+    "batch_service_account_email": {
+      "config_type": "email",
+      "description": "Default Dataflow worker service account for batch DAGs",
+      "value": "sa-batch-df-edf4e962-wk@atg-event-streaming-platform.iam.gserviceaccount.com"
+    },
+    "batch_size_downgrade_safety_factor": {
+      "config_type": "string",
+      "description": "Fraction of the small-table threshold used before auto-downgrading large batch tables to the small extractor path",
+      "value": "0.8"
+    },
+    "batch_size_history_window": {
+      "config_type": "string",
+      "description": "Recent byte-size observation count required before auto-changing batch table runtime routing",
+      "value": "4"
+    },
+    "batch_small_table_threshold_bytes": {
+      "config_type": "string",
+      "description": "Tables below this size can use the small extractor path",
+      "value": "1073741824"
+    },
+    "batch_subnetwork": {
+      "config_type": "resource_id",
+      "description": "Default subnetwork for batch Dataflow workers",
+      "value": "regions/asia-south1/subnetworks/batch-dataflow-subnet"
+    },
+    "batch_temp_bucket": {
+      "config_type": "resource_id",
+      "description": "Default GCS temp bucket for batch Dataflow jobs",
+      "value": "gs://atg-event-streaming-source-code"
+    },
+    "bq_dq_dataset": {
+      "config_type": "resource_id",
+      "description": "BigQuery dataset for DQ stored procedures",
+      "value": "DataQuality"
+    },
+    "cf_source_bucket": {
+      "config_type": "resource_id",
+      "description": "GCS bucket for CF source ZIPs and JDBC JARs",
+      "value": "gs://atg-event-streaming-source-code"
+    },
+    "composer_airflow_url": {
+      "config_type": "url",
+      "description": "Cloud Composer Airflow web server URL",
+      "value": "https://6f0bf59d274849c4b8a51f2ed48d781c-dot-asia-south1.composer.googleusercontent.com"
+    },
+    "composer_dags_bucket": {
+      "config_type": "resource_id",
+      "description": "Cloud Composer DAGs GCS bucket prefix",
+      "value": "gs://asia-south1-batch-airflow-d3634e17-bucket/dags"
+    },
+    "composer_env_name": {
+      "config_type": "resource_id",
+      "description": "Cloud Composer environment name",
+      "value": "batch-airflow"
+    },
+    "control_plane_api_sa_email": {
+      "config_type": "email",
+      "description": "Control plane API (FastAPI backend) service account",
+      "value": "sa-cp-61236ed656-or@atg-event-streaming-platform.iam.gserviceaccount.com"
+    },
+    "control_plane_api_url": {
+      "config_type": "url",
+      "description": "Control plane API (FastAPI backend) URL",
+      "value": "https://orchestrator-atg-eve-str-pipe-s4at6qpafa-el.a.run.app"
+    },
+    "control_plane_env_id": {
+      "config_type": "string",
+      "description": "Deterministic environment UUID for control-plane scope",
+      "value": "237e1ef1-fa17-5406-ba96-37fe00509ba5"
+    },
+    "control_plane_env_name": {
+      "config_type": "string",
+      "description": "Control-plane environment name",
+      "value": "dev"
+    },
+    "dataflow_staging_bucket": {
+      "config_type": "resource_id",
+      "description": "GCS bucket for Dataflow staging (same as cf_source_bucket)",
+      "value": "gs://atg-event-streaming-source-code"
+    },
+    "okta_client_id": {
+      "config_type": "string",
+      "description": "Okta OIDC SPA client ID used by the frontend",
+      "value": "0oa11qwvwu6VD2PhL698"
+    },
+    "okta_issuer": {
+      "config_type": "url",
+      "description": "Okta issuer used by the frontend SPA",
+      "value": "https://integrator-5846226.okta.com/oauth2/default"
+    },
+    "small_extractor_cf_url": {
+      "config_type": "url",
+      "description": "Small-table extractor Cloud Function URL",
+      "value": "https://batch-small-extractor-s4at6qpafa-el.a.run.app"
+    },
+    "streaming-sqs-aws-oidc-audience": {
+      "config_type": "string",
+      "description": "Google ID token audience expected by AWS trust policy for streaming SQS OIDC federation",
+      "value": "ext-fr-event-streaming:streaming-sqs:atg-event-streaming-platform"
+    },
+    "streaming-sqs-aws-oidc-role-arn": {
+      "config_type": "resource_id",
+      "description": "AWS IAM role ARN used by streaming SQS source OIDC auth",
+      "value": "arn:aws:iam::905418319372:role/sa_to_sqs_role"
+    },
+    "streaming_cf_runtime_sa_email": {
+      "config_type": "email",
+      "description": "Shared streaming CF runtime SA (sa-streaming-cf-rt)",
+      "value": "sa-streaming-cf-rt@atg-event-streaming-platform.iam.gserviceaccount.com"
+    },
+    "streaming_cf_url": {
+      "config_type": "url",
+      "description": "Main streaming Cloud Function URL",
+      "value": "https://atg-eve-str-pipe-event-streaming-platform-fn-s4at6qpafa-el.a.run.app"
+    },
+    "streaming_dataflow_flex_template_gcs_path": {
+      "config_type": "resource_id",
+      "description": "Streaming Dataflow Flex Template metadata path used for per-pipeline Dataflow jobs",
+      "value": "gs://atg-event-streaming-source-code/dataflow-templates/streaming/metadata.json"
+    },
+    "streaming_dataflow_sa_email": {
+      "config_type": "email",
+      "description": "Streaming Dataflow relay worker service account; consumes relay Pub/Sub subscriptions and writes streaming events to BigQuery",
+      "value": "sa-streaming-df-relay@atg-event-streaming-platform.iam.gserviceaccount.com"
+    },
+    "streaming_exec_sa_email": {
+      "config_type": "email",
+      "description": "Shared streaming CF runtime service account (sa-streaming-cf-rt)",
+      "value": "sa-streaming-cf-rt@atg-event-streaming-platform.iam.gserviceaccount.com"
+    },
+    "target_project": {
+      "config_type": "resource_id",
+      "description": "Default BigQuery target project ID",
+      "value": "atg-event-streaming-platform"
+    }
+  },
+  "region": "asia-south1",
+  "source": {
+    "build_id": "2026-06-09T06:31:11Z",
+    "job_name": "bootstrap-option-1"
+  },
+  "terraform_entities": {
+    "alerting_function": {
+      "name": "alerting-fn-atg-eve-str",
+      "url": "https://alerting-fn-atg-eve-str-s4at6qpafa-el.a.run.app"
+    },
+    "api_gateway": {
+      "gateway_id": "atg-eve-str-pipe-platform-gw",
+      "region": "asia-northeast1",
+      "url": "https://atg-eve-str-pipe-platform-gw-8mpfxl0w.an.gateway.dev"
+    },
+    "composer_environment": {
+      "airflow_url": "https://6f0bf59d274849c4b8a51f2ed48d781c-dot-asia-south1.composer.googleusercontent.com",
+      "dags_bucket": "gs://asia-south1-batch-airflow-d3634e17-bucket/dags",
+      "location": "asia-south1",
+      "name": "batch-airflow"
+    },
+    "frontend_service": {
+      "name": "ui-atg-eve-str-pipe",
+      "url": "https://ui-atg-eve-str-pipe-s4at6qpafa-el.a.run.app"
+    },
+    "orchestrator_service": {
+      "name": "orchestrator-atg-eve-str-pipe",
+      "url": "https://orchestrator-atg-eve-str-pipe-s4at6qpafa-el.a.run.app"
+    },
+    "small_extractor_function": {
+      "name": "batch-small-extractor",
+      "url": "https://batch-small-extractor-s4at6qpafa-el.a.run.app"
+    },
+    "source_bucket": {
+      "name": "atg-event-streaming-source-code"
+    },
+    "streaming_function": {
+      "name": "atg-eve-str-pipe-event-streaming-platform-fn",
+      "url": "https://atg-eve-str-pipe-event-streaming-platform-fn-s4at6qpafa-el.a.run.app"
+    }
+  },
+  "terraform_outputs": {
+    "alerting_cf_url": "https://alerting-fn-atg-eve-str-s4at6qpafa-el.a.run.app",
+    "api_gateway_url": "https://atg-eve-str-pipe-platform-gw-8mpfxl0w.an.gateway.dev",
+    "batch_small_extractor_urls_by_region": {},
+    "batch_workspace_extractor_urls_by_region": {},
+    "composer_airflow_url": "https://6f0bf59d274849c4b8a51f2ed48d781c-dot-asia-south1.composer.googleusercontent.com",
+    "composer_dags_bucket": "gs://asia-south1-batch-airflow-d3634e17-bucket/dags",
+    "composer_environment_name": "batch-airflow",
+    "function_http_url": "https://atg-eve-str-pipe-event-streaming-platform-fn-s4at6qpafa-el.a.run.app",
+    "orchestrator_runtime_sa_email": "sa-cp-61236ed656-or@atg-event-streaming-platform.iam.gserviceaccount.com",
+    "orchestrator_url": "https://orchestrator-atg-eve-str-pipe-s4at6qpafa-el.a.run.app",
+    "small_extractor_cf_url": "https://batch-small-extractor-s4at6qpafa-el.a.run.app",
+    "streaming_cf_runtime_sa_email": "sa-streaming-cf-rt@atg-event-streaming-platform.iam.gserviceaccount.com",
+    "streaming_dataflow_flex_template_gcs_path": "gs://atg-event-streaming-source-code/dataflow-templates/streaming/metadata.json",
+    "streaming_dataflow_sa_email": "sa-streaming-df-relay@atg-event-streaming-platform.iam.gserviceaccount.com"
+  },
+  "updated_at": "2026-06-09T06:31:11Z",
+  "updated_by": "bootstrap-script"
+}

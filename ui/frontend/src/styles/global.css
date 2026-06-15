@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import './theme.css';
+
+/* ─── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  background: linear-gradient(56deg, #030304 0%, #090d13 50%, #0b162a 100%) !important;
+  /* background-color: var(--bg-primary); */
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+#root { min-height: 100vh; }
+
+/* ─── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--border-primary); }
+
+/* ─── Animations ───────────────────────────────────────────── */
+@keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes fadeIn      { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: none; } }
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.96); }       to { opacity: 1; transform: none; } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes pulse       { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes shimmer     { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+/* ─── Utility classes ──────────────────────────────────────── */
+.fade-in       { animation: fadeIn 0.3s ease both; }
+.fade-in-scale { animation: fadeInScale 0.25s ease both; }
+.font-mono     { font-family: var(--font-mono) !important; }
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Layout helpers ───────────────────────────────────────── */
+.page-container { min-height: 100vh; background: var(--bg-primary); }
+.content-area   { padding: var(--space-8); max-width: 1280px; margin: 0 auto; }
+
+/* ─── Ant Design — app-wide overrides only ─────────────────── */
+/* Rule: if it's one component (Steps, Tabs, Card), it goes in
+   that component's CSS file — NOT here.                        */
+
+.ant-btn { font-family: var(--font-base); }
+
+.ant-form-item-label > label {
+  /* color: var(--text-secondary) !important; */
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ant-notification-notice {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+.ant-notification-notice-message     { color: var(--text-primary) !important; }
+.ant-notification-notice-description { color: var(--text-secondary) !important; }
+
+.ant-divider { border-color: var(--border-primary) !important; }
+
+/* Autofill — fixes Chrome's yellow background on dark forms */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-secondary) inset !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+}
+
+/* ─── Light Theme — Card & Component Overrides ─────────────── */
+[data-theme="light"] {
+  /* Stat Cards */
+  --stat-card-bg: var(--bg-card);
+  --stat-card-border: var(--border-primary);
+  --stat-card-bg-hover: var(--bg-card-hover);
+  --stat-card-border-hover: var(--border-hover);
+  --stat-card-label-color: var(--text-tertiary);
+  --stat-card-value-color: var(--text-primary);
+
+  /* Dashboard Cards */
+  --dashboard-card-bg: var(--bg-card);
+  --dashboard-card-border: var(--border-primary);
+  --dashboard-tab-bg: var(--bg-card);
+  --dashboard-tab-border: var(--border-primary);
+  --dashboard-tab-color: var(--text-secondary);
+
+  /* Connector Cards */
+  --connector-card-bg: var(--bg-card);
+  --connector-card-border: var(--border-primary);
+  --connector-card-bg-hover: var(--bg-card-hover);
+  --connector-card-border-hover: var(--border-hover);
+
+  /* Stream Section */
+  --stream-bg: var(--bg-card);
+  --stream-border: var(--border-primary);
+  --stream-filter-bg: transparent;
+  --stream-filter-border: var(--border-primary);
+  --stream-filter-color: var(--text-secondary);
+}
+
+/* ─── Light Theme — Batch Component Overrides ────────────── */
+[data-theme="light"] .batch-step-circle.idle {
+  background: #F3F4F6;
+  border-color: #E5E7EB;
+}
+
+[data-theme="light"] .batch-step-label.idle {
+  color: #9CA3AF;
+}
+
+[data-theme="light"] .batch-input::placeholder {
+  color: #D1D5DB;
+}
+
+[data-theme="light"] .batch-select {
+  background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(17,24,39,0.4)'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+}
+
+[data-theme="light"] .batch-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .batch-table-row {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-table-row:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+[data-theme="light"] .batch-table-row.selected {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+[data-theme="light"] .batch-col-table tr:hover td {
+  background: var(--bg-card-hover);
+}
+
+[data-theme="light"] .batch-btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+[data-theme="light"] .batch-toggle-btn {
+  border-color: var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-tertiary);
+}
+
+[data-theme="light"] .batch-toggle-btn.active {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #3B82F6;
+}
+
+[data-theme="light"] .batch-drawer {
+  background: var(--bg-secondary);
+  border-left-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-drawer-header {
+  border-bottom-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-schema-header {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-schema-header:hover {
+  background: var(--bg-card-hover);
+}
+
+[data-theme="light"] .batch-dq-rule {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .batch-dq-rule:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+[data-theme="light"] .batch-dq-rule.selected {
+  background: rgba(59, 130, 246, 0.07);
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+/* ─── Light Theme — Dashboard Component Overrides ────────── */
+[data-theme="light"] .dashboard__card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+}
+
+[data-theme="light"] .dashboard__tab {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .dashboard__tab:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .connector-card {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .connector-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+[data-theme="light"] .stream {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .stream__filter {
+  border-color: var(--border-primary);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .stream__filter:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .pipeline-card {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .pipeline-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+[data-theme="light"] .job-group-container {
+  background: var(--bg-card);
+  border-color: var(--border-primary);
+}
+
+[data-theme="light"] .job-group-header {
+  background: var(--bg-tertiary);
+  border-bottom-color: var(--border-primary);
+}
+
+[data-theme="light"] .job-group-header:hover {
+  background: var(--bg-card-hover);
+}
+
+[data-theme="light"] .job-table-row:hover {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+[data-theme="light"] .job-table-row--selected {
+  background: rgba(59, 130, 246, 0.12);
+  border-left-color: #3B82F6;
+}
+
+/* ─── Light Theme — Selection Page Overrides ────────────── */
+[data-theme="light"] .db-selection-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+}
+
+[data-theme="light"] .db-selection-card:hover {
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3), 0 8px 32px rgba(59, 130, 246, 0.15), 0 12px 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   Ant Design Select Dropdown - Dark Theme Override
+   ═══════════════════════════════════════════════════════════
+   Ensures all Select dropdowns use consistent dark theme colors
+   matching the card background instead of lighter backgrounds.
+   ═══════════════════════════════════════════════════════════ */
+
+.ant-select-dropdown {
+  /* background: var(--bg-card) !important; */
+  background: black !important;
+  border: 1px solid var(--border-primary) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ant-select-item {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+  transition: all 0.2s ease;
+}
+
+.ant-select-item-option-selected {
+  background: var(--bg-card-hover) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+.ant-select-item-option-active {
+  background: var(--bg-card-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-select-item-option-disabled {
+  color: var(--text-tertiary) !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Virtual list container for long dropdown lists */
+.rc-virtual-list {
+  background: var(--bg-card) !important;
+}
+
+.rc-virtual-list-holder {
+  background: var(--bg-card) !important;
+}
+
+/* Empty state in dropdown */
+.ant-select-item-empty {
+  color: var(--text-tertiary) !important;
+  background: var(--bg-card) !important;
+}
+
+/* Dropdown search input (if enabled) */
+.ant-select-dropdown .ant-select-selection-search-input {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-primary) !important;
+}
+
+/* Group titles in grouped selects */
+.ant-select-item-group {
+  color: var(--text-tertiary) !important;
+  background: var(--bg-card) !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Scrollbar styling for dropdown */
+.ant-select-dropdown .rc-virtual-list-scrollbar {
+  width: 8px !important;
+}
+
+.ant-select-dropdown .rc-virtual-list-scrollbar-thumb {
+  background: var(--border-hover) !important;
+  border-radius: 4px;
+}
+
+.ant-select-dropdown .rc-virtual-list-scrollbar-thumb:hover {
+  background: var(--text-tertiary) !important;
+}

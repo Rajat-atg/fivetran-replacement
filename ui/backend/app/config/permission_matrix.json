@@ -1,0 +1,303 @@
+{
+  "bootstrap": {
+    "deployer_project_roles": [
+      "roles/serviceusage.serviceUsageAdmin",
+      "roles/apigateway.admin",
+      "roles/compute.networkAdmin",
+      "roles/vpcaccess.admin",
+      "roles/run.admin",
+      "roles/secretmanager.admin",
+      "roles/iam.serviceAccountAdmin",
+      "roles/resourcemanager.projectIamAdmin",
+      "roles/artifactregistry.admin",
+      "roles/storage.admin",
+      "roles/cloudbuild.builds.editor",
+      "roles/cloudfunctions.developer",
+      "roles/cloudsql.admin",
+      "roles/cloudscheduler.admin",
+      "roles/composer.admin",
+      "roles/bigquery.jobUser"
+    ],
+    "deployer_act_as_service_accounts": [
+      "sa-cp-{orchestrator_service_name_hash10}-or@{project_id}.iam.gserviceaccount.com",
+      "sa-cp-{frontend_service_name_hash10}-ui@{project_id}.iam.gserviceaccount.com",
+      "{cloud_build_custom_sa_account_id}@{project_id}.iam.gserviceaccount.com",
+      "sa-alerting-fn-rt@{project_id}.iam.gserviceaccount.com",
+      "sa-batch-composer@{project_id}.iam.gserviceaccount.com",
+      "sa-batch-df-{project_prefix_hash8}-wk@{project_id}.iam.gserviceaccount.com",
+      "sa-batch-small-ext@{project_id}.iam.gserviceaccount.com",
+      "sa-streaming-df-relay@{project_id}.iam.gserviceaccount.com",
+      "sa-streaming-cf-rt@{project_id}.iam.gserviceaccount.com",
+      "sa-streaming-cf-bd@{project_id}.iam.gserviceaccount.com",
+      "sa-streaming-cf-sc@{project_id}.iam.gserviceaccount.com",
+      "{pipeline_prefix}-apigw-sa@{project_id}.iam.gserviceaccount.com"
+    ],
+    "cloud_build_custom_project_roles": [
+      "roles/cloudbuild.builds.builder",
+      "roles/artifactregistry.writer",
+      "roles/logging.logWriter",
+      "roles/storage.admin"
+    ],
+    "cloud_build_custom_bucket_roles": {
+      "bucket_name_template": "gs://{project_id}_cloudbuild",
+      "roles": [
+        "roles/storage.objectViewer"
+      ]
+    }
+  },
+  "service_accounts": {
+    "function_runtime": {
+      "email_template": "sa-streaming-cf-rt@{project_id}.iam.gserviceaccount.com",
+      "note": "Shared SA — created once at control-plane deployment, reused by all streaming CF pipelines. The control-plane orchestrator runtime SA needs roles/iam.serviceAccountUser on this service account before it can create Cloud Functions that attach it.",
+      "project_roles": [
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor",
+        "roles/bigquery.jobUser",
+        "roles/vpcaccess.user"
+      ],
+      "topic_role": "roles/pubsub.publisher",
+      "topic_viewer_role": "roles/pubsub.viewer",
+      "relay_topic_role": "roles/pubsub.publisher",
+      "relay_topic_viewer_role": "roles/pubsub.viewer",
+      "dataset_role": "roles/bigquery.dataEditor",
+      "orchestrator_act_as": true
+    },
+    "function_build": {
+      "email_template": "sa-streaming-cf-bd@{project_id}.iam.gserviceaccount.com",
+      "note": "Shared SA — created once at control-plane deployment, reused by all streaming CF builds. The control-plane orchestrator runtime SA needs roles/iam.serviceAccountUser on this service account before it can create Cloud Functions that use it for builds.",
+      "project_roles": [
+        "roles/cloudbuild.builds.builder",
+        "roles/artifactregistry.writer",
+        "roles/logging.logWriter",
+        "roles/storage.objectViewer"
+      ],
+      "orchestrator_act_as": true
+    },
+    "scheduler_invoker": {
+      "email_template": "sa-streaming-cf-sc@{project_id}.iam.gserviceaccount.com",
+      "note": "Shared SA — created once at control-plane deployment, reused by all streaming CF scheduler jobs.",
+      "run_invoker_required": true
+    },
+    "api_gateway_invoker": {
+      "email_template": "{pipeline_prefix}-apigw-sa@{project_id}.iam.gserviceaccount.com",
+      "note": "API Gateway backend identity. It needs service-level roles/run.invoker on each Cloud Function-backed Cloud Run service. Any identity that refreshes the gateway config, including the bootstrap deployer or orchestrator runtime, needs roles/iam.serviceAccountUser on this service account to create API configs.",
+      "run_invoker_required": true,
+      "deployer_act_as": true
+    },
+    "frontend_runtime": {
+      "email_template": "sa-cp-{frontend_service_name_hash10}-ui@{project_id}.iam.gserviceaccount.com",
+      "project_roles": [
+        "roles/pubsub.viewer",
+        "roles/bigquery.metadataViewer"
+      ]
+    },
+    "cloud_build_custom": {
+      "email_template": "{cloud_build_custom_sa_account_id}@{project_id}.iam.gserviceaccount.com",
+      "project_roles": [
+        "roles/cloudbuild.builds.builder",
+        "roles/artifactregistry.writer",
+        "roles/logging.logWriter",
+        "roles/storage.admin"
+      ],
+      "bucket_roles": {
+        "bucket_name_template": "gs://{project_id}_cloudbuild",
+        "roles": [
+          "roles/storage.objectViewer"
+        ]
+      }
+    },
+    "composer_runtime": {
+      "email_template": "sa-batch-composer@{project_id}.iam.gserviceaccount.com",
+      "note": "Batch DAG runtime. roles/bigquery.dataEditor must be project-scoped because sync_bq_schema may create missing BigQuery datasets before dataset-level IAM exists.",
+      "project_roles": [
+        "roles/composer.worker",
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor",
+        "roles/bigquery.dataEditor",
+        "roles/bigquery.jobUser",
+        "roles/dataflow.developer",
+        "roles/dataflow.worker",
+        "roles/storage.objectAdmin"
+      ],
+      "service_account_self_roles": [
+        "roles/iam.serviceAccountTokenCreator"
+      ],
+      "deployer_act_as": true
+    },
+    "batch_dataflow_worker": {
+      "email_template": "sa-batch-df-{project_prefix_hash8}-wk@{project_id}.iam.gserviceaccount.com",
+      "actual_current_email": "sa-batch-df-edf4e962-wk@atg-event-streaming-platform.iam.gserviceaccount.com",
+      "terraform_default_account_id": "sa-batch-df-${substr(md5(var.project_prefix), 0, 8)}-wk",
+      "note": "Runtime service account for batch Dataflow Flex Template workers. For RDS sources using ssh_tunnel, this is the identity that reads DB and bastion key secrets, writes BigQuery output, uses the Dataflow temp/staging buckets, and attaches workers to the configured subnet. If the subnet is in a Shared VPC host project, grant roles/compute.networkUser on that host-project subnet.",
+      "project_roles": [
+        "roles/dataflow.worker",
+        "roles/bigquery.dataEditor",
+        "roles/bigquery.jobUser",
+        "roles/secretmanager.secretAccessor",
+        "roles/storage.objectAdmin",
+        "roles/artifactregistry.reader",
+        "roles/logging.logWriter"
+      ],
+      "artifact_registry_repository_roles": {
+        "repository_name_template": "{batch_dataflow_artifact_registry_repo_name}",
+        "location_template": "{region}",
+        "roles": [
+          "roles/artifactregistry.reader"
+        ],
+        "note": "Grant on the Docker repository that stores the batch Dataflow Flex Template image, for example repo-atgevestrpipe. This provides artifactregistry.repositories.downloadArtifacts for Dataflow workers pulling the template image."
+      },
+      "conditional_network_roles": {
+        "same_project_custom_subnet": [
+          "roles/compute.networkUser"
+        ],
+        "shared_vpc_host_project_subnet": [
+          "roles/compute.networkUser"
+        ],
+        "note": "Grant on the specific Dataflow worker subnet where possible. Shared VPC grants must be made in the host project, not the service project."
+      },
+      "bucket_scoped_alternative": {
+        "note": "If you do not want project-wide storage.objectAdmin, grant this service account roles/storage.objectAdmin on the Dataflow temp and staging buckets plus roles/storage.objectViewer on the Flex Template bucket."
+      },
+      "composer_required_service_account_roles": [
+        "roles/iam.serviceAccountUser",
+        "roles/iam.serviceAccountTokenCreator"
+      ],
+      "deployer_required_service_account_roles": [
+        "roles/iam.serviceAccountUser"
+      ],
+      "deployer_act_as": true,
+      "composer_act_as": true
+    },
+    "small_extractor_runtime": {
+      "email_template": "sa-batch-small-ext@{project_id}.iam.gserviceaccount.com",
+      "project_roles": [
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor",
+        "roles/bigquery.dataEditor",
+        "roles/bigquery.jobUser"
+      ],
+      "extra_project_roles_when_vpc_connector": [
+        "roles/vpcaccess.user"
+      ],
+      "deployer_act_as": true
+    },
+    "alerting_fn_runtime": {
+      "email_template": "sa-alerting-fn-rt@{project_id}.iam.gserviceaccount.com",
+      "project_roles": [
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor"
+      ],
+      "deployer_act_as": true
+    },
+    "streaming_dataflow_worker": {
+      "email_template": "sa-streaming-df-relay@{project_id}.iam.gserviceaccount.com",
+      "note": "Shared SA — created once at control-plane deployment, reused by all streaming Dataflow pipelines.",
+      "relay_subscription_role": "roles/pubsub.subscriber",
+      "project_roles": [
+        "roles/dataflow.worker",
+        "roles/pubsub.subscriber",
+        "roles/pubsub.viewer",
+        "roles/bigquery.dataEditor",
+        "roles/bigquery.jobUser",
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor",
+        "roles/compute.networkUser",
+        "roles/storage.objectAdmin",
+        "roles/artifactregistry.reader"
+      ],
+      "artifact_registry_repository_roles": {
+        "repository_name_template": "{streaming_dataflow_artifact_registry_repo_name}",
+        "location_template": "{region}",
+        "roles": [
+          "roles/artifactregistry.reader"
+        ],
+        "note": "Grant on the Docker repository that stores the streaming Dataflow Flex Template image, for example repo-atgevestrpipe. This provides artifactregistry.repositories.downloadArtifacts for the Dataflow launcher and workers pulling the template image."
+      },
+      "deployer_act_as": true,
+      "orchestrator_act_as": true
+    },
+    "orchestrator_runtime": {
+      "email_template": "sa-cp-{orchestrator_service_name_hash10}-or@{project_id}.iam.gserviceaccount.com",
+      "project_roles": [
+        "roles/serviceusage.serviceUsageAdmin",
+        "roles/apigateway.admin",
+        "roles/compute.networkAdmin",
+        "roles/cloudsql.admin",
+        "roles/cloudfunctions.developer",
+        "roles/run.admin",
+        "roles/secretmanager.admin",
+        "roles/cloudscheduler.admin",
+        "roles/iam.serviceAccountAdmin",
+        "roles/resourcemanager.projectIamAdmin",
+        "roles/storage.admin",
+        "roles/artifactregistry.admin",
+        "roles/pubsub.admin",
+        "roles/bigquery.admin",
+        "roles/dataflow.admin",
+        "roles/cloudsql.client",
+        "roles/secretmanager.secretAccessor",
+        "roles/pubsub.viewer",
+        "roles/bigquery.metadataViewer"
+      ],
+      "extra_project_roles_when_vpc_connector": [
+        "roles/vpcaccess.user"
+      ],
+      "act_as_service_accounts": [
+        "sa-streaming-cf-rt@{project_id}.iam.gserviceaccount.com",
+        "sa-streaming-cf-bd@{project_id}.iam.gserviceaccount.com",
+        "sa-streaming-df-relay@{project_id}.iam.gserviceaccount.com",
+        "{pipeline_prefix}-apigw-sa@{project_id}.iam.gserviceaccount.com"
+      ]
+    }
+  },
+  "batch_aws_connectivity": {
+    "oidc_assumption_model": {
+      "note": "Batch AWS control-plane actions reuse the GCP to AWS OIDC role assumption pattern already used for streaming validations.",
+      "aws_sts_action": "sts:AssumeRoleWithWebIdentity",
+      "expected_runtime_service_accounts": [
+        "sa-cp-{orchestrator_service_name_hash10}-or@{project_id}.iam.gserviceaccount.com",
+        "sa-batch-small-ext@{project_id}.iam.gserviceaccount.com",
+        "sa-streaming-df-relay@{project_id}.iam.gserviceaccount.com"
+      ]
+    },
+    "read_only_validation_role": {
+      "aws_actions": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeRouteTables",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeNetworkAcls",
+        "rds:DescribeDBInstances"
+      ]
+    },
+    "optional_repair_or_provision_role": {
+      "aws_actions": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeRouteTables",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeNetworkAcls",
+        "rds:DescribeDBInstances",
+        "ec2:RunInstances",
+        "ec2:StartInstances",
+        "ec2:StopInstances",
+        "ec2:CreateSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:CreateRoute",
+        "ec2:ReplaceRoute",
+        "ec2:CreateTags",
+        "ec2:AssociateRouteTable",
+        "ec2:CreateSubnet",
+        "ec2:CreateInternetGateway",
+        "ec2:AttachInternetGateway"
+      ]
+    }
+  }
+}

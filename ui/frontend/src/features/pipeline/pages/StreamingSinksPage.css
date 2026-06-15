@@ -1,0 +1,11 @@
+/* ═══════════════════════════════════════════════════════════
+   StreamingSinksPage.css — Streaming sinks management page
+   ═══════════════════════════════════════════════════════════ */
+
+/* Page uses existing batch-connections-page styles from batchConnectionsPage.css */
+/* Additional page-specific styles can be added here if needed */
+
+/* Light theme overrides */
+[data-theme="light"] {
+  /* Add light theme overrides if needed */
+}

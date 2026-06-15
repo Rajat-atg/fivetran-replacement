@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════════════════
+   BatchSourcePage.css — Source Connection Page Styles
+   ═══════════════════════════════════════════════════════════ */
+
+.batch-source-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding:2rem;
+}
+
+/* ─── Header Section ─────────────────────────────────────── */
+.batch-source-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.batch-source-header-content {
+  flex: 1;
+}
+
+.batch-source-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.batch-source-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ─── Pre-filled Banner ─────────────────────────────────── */
+.batch-source-prefilled-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.batch-source-prefilled-icon {
+  font-size: 1rem;
+}
+
+.batch-source-prefilled-text strong {
+  color: #7dd3fc;
+}
+
+/* ─── Connection Card ───────────────────────────────────── */
+.batch-source-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.batch-source-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Form Grid ─────────────────────────────────────────── */
+.batch-source-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.batch-source-form-grid.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.batch-source-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.batch-source-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ─── Form Labels ───────────────────────────────────────── */
+.batch-source-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.batch-source-label-optional {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: none;
+  font-weight: 400;
+}
+
+/* ─── JDBC URL Preview ──────────────────────────────────── */
+.batch-source-jdbc-preview {
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.batch-source-jdbc-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.batch-source-jdbc-url {
+  font-size: 0.82rem;
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+/* ─── Validation Section ────────────────────────────────── */
+.batch-source-validation {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.batch-source-validation-hint {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─── Status Messages ───────────────────────────────────── */
+.batch-source-status {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.batch-source-status.success {
+  background: rgba(52, 168, 83, 0.12);
+  border: 1px solid rgba(52, 168, 83, 0.3);
+  color: #34a853;
+}
+
+.batch-source-status.error {
+  background: rgba(234, 67, 53, 0.1);
+  border: 1px solid rgba(234, 67, 53, 0.3);
+  color: #ea4335;
+}
+
+.batch-source-status-details {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.batch-source-status-details code {
+  font-family: var(--font-mono);
+  color: #7dd3fc;
+}
+
+/* ─── Info Box ──────────────────────────────────────────── */
+.batch-source-info-box {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(56, 189, 248, 0.06);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.6;
+}
+
+.batch-source-info-box code {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+/* ─── Password Toggle ───────────────────────────────────── */
+.batch-source-password-wrapper {
+  position: relative;
+}
+
+.batch-source-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.batch-source-password-toggle:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Actions ───────────────────────────────────────────── */
+.batch-source-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.batch-source-actions-right {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .batch-source-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .batch-source-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .batch-source-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .batch-source-actions-right {
+    flex-direction: column;
+  }
+}
+
+/* ─── Ant Design Overrides ──────────────────────────────── */
+.batch-source-page .ant-input,
+.batch-source-page .ant-select-selector,
+.batch-source-page .ant-input-number {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+.batch-source-page .ant-input::placeholder,
+.batch-source-page .ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.batch-source-page .ant-input:hover,
+.batch-source-page .ant-select-selector:hover {
+  border-color: var(--border-hover);
+}
+
+.batch-source-page .ant-input:focus,
+.batch-source-page .ant-select-focused .ant-select-selector {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.batch-source-page .ant-select-dropdown {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.batch-source-page .ant-select-item {
+  color: var(--text-secondary);
+}
+
+.batch-source-page .ant-select-item-option-selected {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.batch-source-page .ant-select-item-option-active {
+  background: var(--bg-card-hover);
+}
+
+.batch-source-page .ant-btn-loading-icon {
+  color: inherit;
+}

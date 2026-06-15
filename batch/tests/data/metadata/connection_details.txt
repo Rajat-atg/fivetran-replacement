@@ -1,0 +1,1 @@
+(1,'Oracle','localhost:1522/orcl','HD','E:\Password_file\password.txt',date'1960-06-01','test','','')

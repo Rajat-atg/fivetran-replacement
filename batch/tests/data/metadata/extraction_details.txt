@@ -1,0 +1,1 @@
+(1,1,'hd','PEOPLE_HD','person_id,given_name,family_name,title','','person_id',0,'E:\test\output\','people_data.csv','|',date'1960-05-01','test','','')

@@ -1,0 +1,48 @@
+project_id = "atg-event-streaming-platform"
+region     = "asia-south1"
+location   = "asia-south1"
+gcp_project_id = "atg-event-streaming-platform"
+terraform_deployer_member = "serviceAccount:terraform-deployer@atg-event-streaming-platform.iam.gserviceaccount.com"
+function_entry_point       = "main"
+function_source_file       = "main.py"
+
+source_bucket_name = "atg-event-streaming-source-code"
+source_object_name = "artifacts/code.zip"
+source_zip_path    = "../export/code.txt.zip"
+
+# Cloud SQL private service networking and DB size
+service_networking_range_name    = "google-managed-services-range"
+service_networking_prefix_length = 16
+sql_tier                         = "db-custom-1-3840" # smallest practical tier for PostgreSQL
+
+sql_user_password = "REPLACE_ME_SECURELY"
+
+# Existing sink resources
+pubsub_topic_name = "projects/atg-event-streaming-platform/topics/atg-event-streaming-topic"
+bq_dataset_id     = "stream_dataset"
+bq_table_id       = "events_table"
+
+# AWS credential flow
+aws_access_key_token = "REPLACE_WITH_SIGNED_TOKEN"
+aws_secret_key_token = "REPLACE_WITH_SIGNED_TOKEN"
+aws_token_signing_key = "REPLACE_WITH_SIGNING_KEY"
+
+aws_region        = "ap-south-1"
+aws_sqs_queue_url = "https://sqs.ap-south-1.amazonaws.com/123456789012/my-queue"
+
+scheduler_enabled  = true
+scheduler_paused   = true
+scheduler_cron     = "*/25 * * * *"
+scheduler_timezone = "Etc/UTC"
+scheduler_job_name = "streaming-poller-job"
+
+invoker_members = ["user:you@company.com"]
+
+# Optional initial control-plane services
+deploy_control_plane = false
+deploy_pipeline      = true
+orchestrator_enabled = true
+frontend_enabled     = true
+orchestrator_image   = "asia-south1-docker.pkg.dev/atg-event-streaming-platform/streaming/streaming-backend:latest"
+frontend_image       = "asia-south1-docker.pkg.dev/atg-event-streaming-platform/streaming/streaming-frontend:latest"
+orchestrator_use_vpc_connector = true

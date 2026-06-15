@@ -1,0 +1,132 @@
+@startuml ui-streaming
+title Streaming Pipeline — Create / Deploy Wizard
+
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontName Arial
+skinparam padding 10
+skinparam activityPadding 10
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam SwimlaneBorderThickness 2
+skinparam SwimlaneTitleFontStyle bold
+
+|#EBF5FB|User|
+|#E8F8F5|Streaming — Frontend|
+|#A9DFBF|Streaming — Backend API|
+|#1E8449|Streaming — Infrastructure|
+
+' ── Step S1: Source Configuration & Validation ──────────────────
+
+|User|
+start
+:Click "Create Streaming Pipeline"\nfrom Home screen;
+
+|Streaming — Frontend|
+:Show Source Config form\n(AWS region, SQS URL,\nAWS access key ID, secret access key,\nGCP project);
+
+repeat
+  |User|
+  :Enter / correct source credentials;
+
+  |Streaming — Frontend|
+  :Click "Validate Source";
+
+  |Streaming — Backend API|
+  :**POST /api/v1/validate/source/sqs**\nRequest:\n  aws_region, sqs_queue_url,\n  aws_access_key_id (or secret_id),\n  aws_secret_access_key (or secret_id),\n  gcp_project_id\nAction:\n  • SQS ListQueues / GetQueueAttributes\n  • Verify queue URL reachable\n  • Check IAM permissions on queue\nResponse: { valid, queue_arn, message };
+
+  |Streaming — Frontend|
+  :Show result;
+backward:Show per-field errors — form stays open;
+repeat while (SQS valid?) is (no) not (yes)
+
+' ── Step S2: Sink Configuration & Validation ────────────────────
+
+|Streaming — Frontend|
+:Show Sink Config form\n(Pub/Sub: project + topic_id\nBigQuery: project + dataset + table);
+
+repeat
+  |User|
+  :Enter / correct sink details;
+
+  |Streaming — Backend API|
+  :**POST /api/v1/validate/sinks**\nRequest:\n  pubsub: { gcp_project_id, topic_id }\n  bigquery: { bq_project_id, dataset_id, table_id }\nAction:\n  • Pub/Sub topic exists\n  • BQ dataset + table exist\n  • Write permissions for function SA\nResponse: { valid, pubsub_ok, bigquery_ok, message };
+
+  |Streaming — Frontend|
+  :Show result;
+backward:Show validation error — form stays open;
+repeat while (Sinks valid?) is (no) not (yes)
+
+|Streaming — Backend API|
+:**POST /api/v1/storage/buckets/ensure**\nRequest: { project_id, location, bucket_name?, prefix }\nAction: Create GCS bucket for Cloud Function zip if absent\nResponse: { bucket_name, created: bool };
+
+' ── Step S3: Schedule ────────────────────────────────────────────
+
+|Streaming — Frontend|
+:Show Schedule form\n(cron expression, timezone);
+
+|User|
+:Enter schedule (e.g. "*/5 * * * *");
+
+' ── Step S4: Data Quality Rules (optional) ───────────────────────
+
+|Streaming — Backend API|
+:**GET /api/v1/dq/rules?job_type=streaming**\nAction: Return active rules from dq_rule catalog\nResponse: [ { rule_id, rule_code, rule_name,\n               config_schema } ];
+
+|Streaming — Frontend|
+:Show DQ Rules form\n• Field name selector (message fields)\n• Rule picker (from catalog)\n• Config fields rendered from rule's config_schema;
+
+|User|
+:Add rule mappings per field (optional);
+
+|Streaming — Backend API|
+:**POST /api/v1/dq/mappings**\nRequest: {\n  mappings: [\n    { pipeline_id, rule_id,\n      column_name, config: {} }\n  ]\n}\nAction: INSERT INTO dq_rule_mapping\nResponse: { saved, mappings: [...] };
+
+' ── Step S5: Review & Deploy ─────────────────────────────────────
+
+|Streaming — Frontend|
+:Show Review & Confirm page\n(all config sections, estimated cost);
+
+|User|
+:Click Deploy;
+
+|Streaming — Backend API|
+:**POST /api/v1/deployments**\nRequest: DeploymentRequest {\n  deployment_id, project_id, region, location,\n  aws_region, aws_sqs_queue_url,\n  aws_access_key_id / secret_id,\n  aws_secret_access_key / secret_id,\n  pubsub_topic_name, pubsub_project_id,\n  bq_project_id, bq_dataset_id, bq_table_id,\n  scheduler_cron, scheduler_timezone,\n  scheduler_job_name, created_by, ...\n}\nAction:\n  • INSERT INTO pipelines (pipeline_type='streaming')\n  • INSERT INTO streaming_pipelines, sinks, schedule, policy\n  • Spawns async background task\nResponse: DeploymentStatus {\n  deployment_id, status='PENDING', stage\n};
+
+fork
+  :Generate Terraform vars from request;
+fork again
+  :Zip Cloud Function source (streaming/src/)\n→ upload to GCS source bucket;
+end fork
+
+|Streaming — Infrastructure|
+:terraform init;
+:terraform plan;
+:terraform apply\n(Cloud Function v2, Cloud Scheduler,\nPub/Sub topic, BigQuery table, IAM bindings,\nSecret Manager secrets);
+
+|Streaming — Backend API|
+:**POST /api/v1/deployments/insert**\nRequest: DeploymentInsertRequest {\n  pipeline_id, config_version,\n  desired_spec_snapshot (JSONB),\n  status, triggered_by\n}\nAction: Persist final record with Terraform outputs\nResponse: { deployment_id, status };
+
+' ── Step S6: Progress Polling ────────────────────────────────────
+
+|Streaming — Frontend|
+repeat
+  :**GET /api/v1/deployments/{deployment_id}**\nResponse: DeploymentStatus {\n  deployment_id, status, stage,\n  details: { outputs, error? }\n}\nPoll every 3 seconds;
+  :Render stage progress bar\n(PENDING → RUNNING → SUCCEEDED / FAILED);
+repeat while (status = RUNNING / PENDING?) is (yes) not (SUCCEEDED / FAILED)
+
+if (Deployment succeeded?) then (yes)
+  :Show success screen\n• Cloud Function URL\n• BigQuery table link\n• Pub/Sub topic name;
+else (no)
+  :Show error logs from details.error;
+  :Offer Retry (re-POST /deployments)\nor Rollback (POST /deployments/{id}/rollback);
+endif
+
+|Streaming — Frontend|
+:Return to Home screen;
+note right
+  Pipeline now visible
+  in Dashboard sidebar
+end note
+
+stop
+@enduml

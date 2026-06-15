@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   SinkPage.css — Sink configuration page specific styles
+   ═══════════════════════════════════════════════════════════ */
+
+.sink-page-error-message {
+  color: #ea4335;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.sink-page-tab-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sink-page-tab-check {
+  color: #34A853;
+  font-size: 14px;
+}
+
+.pipeline-checkbox-row {
+  margin: 4px 0 12px;
+}
+
+.pipeline-checkbox-row .ant-checkbox-wrapper {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ── Multiple Sinks Support ──────────────────────────────── */
+.sink-entry-collapsed {
+  margin-bottom: 12px;
+}
+
+.sink-entry-expanded {
+  padding: 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 12px;
+}
+
+.sink-entry-collapsed .ant-collapse {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+}
+
+.sink-entry-collapsed .ant-collapse-item {
+  border-bottom: none;
+}
+
+.sink-entry-collapsed .ant-collapse-header {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sink-entry-collapsed .ant-collapse-content {
+  display: none;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .sink-page-error-message {
+  color: #ea4335;
+}
+
+[data-theme="light"] .sink-page-tab-check {
+  color: #34A853;
+}
+
+[data-theme="light"] .sink-entry-expanded {
+  background: rgba(0, 0, 0, 0.02);
+}

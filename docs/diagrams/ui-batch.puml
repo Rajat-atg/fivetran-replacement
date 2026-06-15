@@ -1,0 +1,175 @@
+@startuml ui-batch
+title Batch Pipeline — Create / Configure Wizard
+
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontName Arial
+skinparam padding 10
+skinparam activityPadding 10
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam SwimlaneBorderThickness 2
+skinparam SwimlaneTitleFontStyle bold
+
+|#EBF5FB|User|
+|#FEF9E7|Batch — Frontend|
+|#FAD7A0|Batch — Backend API|
+|#E59866|Batch — Infrastructure|
+
+' ── Step B1: Source Connection ───────────────────────────────────
+
+|User|
+start
+:Click "Create Batch Pipeline"\nfrom Home screen;
+
+|Batch — Frontend|
+:Show Source Connection form\n(DB type, JDBC URL, driver class,\nGCS driver JAR path, Secret Manager ref);
+
+repeat
+  |User|
+  :Enter / correct connection details;
+
+  |Batch — Frontend|
+  :Click "Test Connection";
+
+  |Batch — Backend API|
+  :**POST /api/v1/validate/source/db**\nRequest: {\n  env_id, name, db_type,\n  jdbc_url, driver_class, driver_jar_gcs,\n  username?, secret_ref?\n}\nAction:\n  • Open JDBC connection\n  • Probe query SELECT 1\n  • Verify SELECT privilege\n  • Close immediately (no caching)\nResponse: { valid, server_version, accessible_schemas[] };
+
+  |Batch — Frontend|
+  :Show result;
+backward:Show per-field errors — form stays open\n(auth failed / host unreachable / JDBC error);
+repeat while (Connection valid?) is (no) not (yes)
+
+|Batch — Backend API|
+:**POST /api/v1/batch/connections**\nRequest: {\n  env_id, name, db_type,\n  jdbc_url, driver_class, driver_jar_gcs,\n  username?, secret_ref?, kms_key_ref?\n}\nAction: INSERT INTO batch_connection\nResponse: { connection_id, name, db_type, status };
+
+' ── Step B2: Table Selection ─────────────────────────────────────
+
+|Batch — Backend API|
+:**GET /api/v1/batch/connections/{connection_id}/tables**\nPath param: connection_id\nAction: Query INFORMATION_SCHEMA.TABLES on RDS\nResponse: {\n  connection_id,\n  tables: [ { schema, table_name, row_count? } ]\n};
+
+|Batch — Frontend|
+:Show table multi-select checklist\n(with schema grouping and search/filter);
+
+|User|
+:Check / uncheck tables to include;
+
+|Batch — Backend API|
+:**POST /api/v1/batch/connections/{connection_id}/tables/conflicts**\nRequest: {\n  tables: [ { source_schema, source_table } ]\n}\nAction: Check global unique index\n  (connection + schema + table WHERE active=TRUE)\nResponse: {\n  conflicts: [\n    { source_table, existing_job_id,\n      existing_dag_id_prefix }\n  ]\n};
+
+if (Conflicts detected?) then (no)
+else (yes)
+  |Batch — Frontend|
+  :Show conflict badge per table\n[ Keep in existing job ]\n[ Update config & keep ]\n[ Move to this job ];
+  |User|
+  :Resolve each conflict;
+endif
+
+' ── Step B3: Batch Job Settings ──────────────────────────────────
+
+|Batch — Frontend|
+:Show Batch Job Settings form\n(load_type, schedule, scd_type,\nBQ dataset, service account,\nDataflow region, temp bucket, template path);
+
+|User|
+:Enter job settings;
+
+|Batch — Backend API|
+:**GET /api/v1/batch/jobs/{job_id}**\nPath param: job_id\n  (computed client-side as UUID-v5 of\n   env_id+load_type+schedule+SA+region)\nAction: Look up batch_job by job_id\nResponse: {\n  exists: bool,\n  job?: { job_id, derived_dag_id_prefix,\n          table_count, schedule, ... }\n};
+
+if (batch_job already exists?) then (yes)
+  |Batch — Frontend|
+  :Show: "Tables will join existing DAG:\nbatch_incremental_daily_0200 (32 tables)";
+else (no)
+  |Batch — Backend API|
+  :**POST /api/v1/batch/jobs**\nRequest: {\n  env_id, load_type, schedule,\n  service_account, dataflow_region,\n  temp_bucket, dataflow_template_gcs_path,\n  machine_type?, num_workers?, max_workers?,\n  subnetwork?\n}\nAction: INSERT INTO batch_job\n  (job_id = deterministic UUID-v5)\nResponse: { job_id, derived_dag_id_prefix };
+endif
+
+' ── Step B4: Column Discovery & Review ───────────────────────────
+
+|Batch — Backend API|
+:**GET /api/v1/batch/connections/{connection_id}/tables/{table}/columns**\nPath params: connection_id, table\nQuery param: schema\nAction:\n  • Query INFORMATION_SCHEMA.COLUMNS on RDS\n  • Map source types → BQ types via batch_type_map\n  • Auto-set source_cast_expr for DATE/DATETIME\nResponse: { columns: [...] } or error;
+
+if (RDS discovery succeeded?) then (yes)
+  |Batch — Frontend|
+  :Columns auto-populated from RDS schema;
+
+  |Batch — Backend API|
+  :BQ tables.get\n(if BQ target table already exists)\nResponse: existing BQ schema or absent;
+
+else (no — JDBC / privilege failure)
+  |Batch — Frontend|
+  :Show DDL upload form\n(paste or upload CREATE TABLE statement);
+
+  |User|
+  :Paste / upload source DDL;
+
+  |Batch — Backend API|
+  :**POST /api/v1/batch/columns/parse-ddl**\nRequest: { ddl: "CREATE TABLE ..." }\nAction:\n  • Parse DDL → extract column names + types\n  • Map to BQ types via batch_type_map\nResponse: { columns: [...] };
+endif
+
+|Batch — Frontend|
+:Show side-by-side column diff\n✓ green = types agree\n⚠ yellow = type mismatch\n+ blue = new column in source\n- red = column dropped from source\n(diff shown only if BQ table already exists);
+
+|User|
+:Mark PK columns;
+:Mark watermark (incremental) column;
+:Review / override BQ types;
+
+repeat
+  |Batch — Backend API|
+  :**POST /api/v1/validate/batch/table-config**\nRequest: {\n  load_type, scd_type,\n  merge_key?,\n  incremental_column?,\n  columns: [ { column_name, target_data_type,\n               is_primary_key, is_incremental_col } ]\n}\nAction:\n  • Watermark column required for INCREMENTAL\n  • PK columns required for MERGE\n  • Column types compatible with batch_type_map\nResponse: { valid, errors: [ { field, message } ] };
+
+  |Batch — Frontend|
+  :Show result;
+backward:Show config errors — grid stays open\nfor user to correct column assignments;
+repeat while (Config valid?) is (no) not (yes)
+
+|Batch — Backend API|
+:**POST /api/v1/batch/bq/tables/ensure**\nRequest: {\n  bq_project, bq_dataset, bq_table,\n  bq_staging_dataset, bq_staging_table,\n  load_type, scd_type,\n  columns: [ { column_name, target_data_type } ]\n}\nAction:\n  • Create destination BQ table if absent\n    (SCD2 adds: eff_from, eff_to, is_current, is_active)\n  • Create staging BQ table if absent\n    (source columns only — no SCD2 metadata)\nResponse: {\n  destination: { created: bool, table_ref },\n  staging:     { created: bool, table_ref }\n};
+
+' ── Step B5: Data Quality Rules (optional) ───────────────────────
+
+|Batch — Backend API|
+:**GET /api/v1/dq/rules?job_type=batch**\nAction: Return active rules from dq_rule catalog\nResponse: [ { rule_id, rule_code, rule_name, config_schema } ];
+:**GET /api/v1/dq/mappings?table_config_id=...**\nAction: Return table-level + inherited dataset-level mappings\nResponse: [ { ...mapping, inherited: bool, inherited_from? } ];
+
+|Batch — Frontend|
+:Show DQ Rules form\n• Inherited dataset-level rules (read-only, greyed)\n• Column selector (from validated column list)\n• Rule picker (from catalog)\n• Config fields rendered from rule's config_schema;
+
+|User|
+:Review inherited rules;\n:Add table-level rule mappings per column (optional);
+
+|Batch — Backend API|
+:**POST /api/v1/dq/mappings**\nRequest: {\n  mappings: [\n    { table_config_id, rule_id,\n      column_name, config: {} }\n  ]\n}\nAction: INSERT INTO dq_rule_mapping\nResponse: { saved, mappings: [...] };
+
+' ── Step B6: Confirm & Save ──────────────────────────────────────
+
+|Batch — Frontend|
+:Show preview\n"Table X → DAG batch_incremental_daily_0200\n(chunk 1 of 1)";
+
+|User|
+:Confirm;
+
+|Batch — Backend API|
+:**POST /api/v1/batch/table-configs**\n[Step 1/3] Save table-level config\nRequest: { job_id, connection_id, tables: [...] }\nAction: INSERT INTO batch_table_config (one per table)\nResponse: { saved_tables: N,\n  tables: [ { table_config_id, source_table } ] };
+
+:**POST /api/v1/batch/table-configs/{table_config_id}/columns**\n[Step 2/3 — called once per table]\nRequest: { columns: [ { column_name, target_data_type,\n  is_primary_key, is_incremental_col,\n  source_cast_expr?, column_order } ] }\nAction: INSERT INTO batch_column_config\nResponse: { table_config_id, saved_columns: N };
+
+:**POST /api/v1/batch/jobs/{job_id}/finalize**\n[Step 3/3] Increment table_count + confirm DAG preview\nRequest: { added_table_count: N }\nAction: UPDATE batch_job SET table_count += N\nResponse: { job_id, dag_id_prefix,\n  total_table_count, estimated_chunks };
+
+' ── Step B7: DAG Generation & Deployment ─────────────────────────
+
+|Batch — Infrastructure|
+:**POST /api/v1/batch/dags/generate**\nRequest: { job_id, deploy: true, composer_dags_bucket, gcp_project_id }\nAction:\n  • Run generate_dags.py for this job\n  • Read batch_job + batch_table_config + batch_column_config\n  • Produce DAG .py chunk files in batch/dags/generated/\n  • Upload dag_util.py + chunk DAG files to gs://bucket/dags/\nResponse: { dag_ids: [ "batch_incr_daily_0200_001" ], deployed: true };
+
+|Batch — Frontend|
+:Show success screen\n• Composer DAG name(s)\n• BigQuery target dataset\n• Schedule;
+
+|Batch — Frontend|
+:Return to Home screen;
+note right
+  Pipeline now visible
+  in Dashboard sidebar
+end note
+
+stop
+@enduml

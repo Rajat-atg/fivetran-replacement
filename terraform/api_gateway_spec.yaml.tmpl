@@ -1,0 +1,77 @@
+swagger: "2.0"
+info:
+  title: "${gateway_title}"
+  version: "1.0.0"
+host: "${gateway_hostname}"
+schemes:
+  - "https"
+produces:
+  - "application/json"
+
+paths:
+%{ if include_streaming_path ~}
+  /streaming/poll:
+    post:
+      operationId: streamingPoll
+      summary: Trigger SQS polling for a streaming pipeline
+      x-google-backend:
+        address: "${streaming_cf_url}"
+        jwt_audience: "${streaming_cf_url}"
+        path_translation: CONSTANT_ADDRESS
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal server error
+%{ endif ~}
+
+%{ if include_alerting_path ~}
+  /alerts:
+    post:
+      operationId: postAlert
+      summary: Post a failure alert or trigger the daily summary email
+      x-google-backend:
+        address: "${alerting_cf_url}"
+        jwt_audience: "${alerting_cf_url}"
+        path_translation: CONSTANT_ADDRESS
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad request
+        "500":
+          description: Internal server error
+%{ endif ~}
+
+%{ if include_small_extractor_path ~}
+  /extraction/run:
+    post:
+      operationId: extractionRun
+      summary: Invoke the small-table extractor for a batch pipeline table
+      x-google-backend:
+        address: "${small_extractor_cf_url}"
+        jwt_audience: "${small_extractor_cf_url}"
+        path_translation: CONSTANT_ADDRESS
+        deadline: 600.0
+        protocol: h2
+      parameters:
+        - in: body
+          name: body
+          schema:
+            type: object
+      responses:
+        "200":
+          description: OK
+        "500":
+          description: Internal server error
+%{ endif ~}

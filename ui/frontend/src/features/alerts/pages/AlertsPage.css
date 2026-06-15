@@ -1,0 +1,66 @@
+/* ─── Alerts Page Specific Styles ────────────────────────────── */
+
+.alerts-spinner {
+  animation: spin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alert-card__meta-item--slack {
+  color: #34A853;
+}
+
+.alert-rules-table__recipients {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.alert-form-select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.alert-checkbox-row {
+  grid-template-columns: repeat(2, auto);
+  max-width: 240px;
+}
+
+.alert-checkbox-input {
+  accent-color: var(--color-primary);
+}
+
+.alerts-error-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(239, 83, 80, 0.10);
+  border: 1px solid rgba(239, 83, 80, 0.25);
+  color: #ef5350;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alerts-error-retry {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #ef5350;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.alerts-pipeline-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

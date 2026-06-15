@@ -1,0 +1,198 @@
+/* ============================================================
+   mixins.module.css — Shared patterns only
+   Every rule here is reused by 2+ components.
+   Component-specific overrides stay in their own module file.
+   ============================================================ */
+
+/* ── Nav row base (NavItem, BatchSection parent, StreamSection parent) ── */
+.navRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 9px var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: all var(--transition-duration);
+  margin-bottom: 2px;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  user-select: none;
+  width: 100%;
+}
+
+.navRow:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary-hover);
+}
+
+/* ── Active states ── */
+.navRowActive {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--text-active);
+  font-weight: var(--font-weight-bold);
+}
+
+.navRowActiveWarning {
+  background: var(--active-bg-warning);
+  border-color: var(--active-border-warning);
+  color: var(--text-active-warning);
+}
+
+/* ── Collapsed state ── */
+.navRowCollapsed {
+  padding: 9px;
+  justify-content: center;
+}
+
+/* ── Sub item (children of batch/stream sections) ── */
+.subItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  color: var(--text-tertiary);
+  font-family: var(--font-family-primary);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium);
+  transition: background var(--transition-duration), color var(--transition-duration);
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.subItem:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary-hover);
+}
+
+.subItemActive {
+  background: var(--active-bg-warning);
+  border-color: var(--active-border-warning);
+  color: var(--text-active-warning);
+}
+
+/* ── Icon wrapper (used in NavItem, BatchSection, StreamSection) ── */
+.icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.iconActive {
+  color: var(--icon-color-active);
+}
+
+.iconMuted {
+  display: flex;
+  align-items: center;
+  color: var(--icon-color-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* ── Label (used in NavItem, BatchSection, StreamSection) ── */
+.navLabel {
+  flex: 1;
+  white-space: nowrap;
+  font-family: var(--font-family-primary);
+}
+
+/* ── Section header (used in SectionHeader component) ── */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-duration);
+  user-select: none;
+}
+
+.sectionHeader:hover {
+  background: var(--hover-bg-subtle);
+}
+
+.sectionLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-family-primary);
+}
+
+/* ── Divider (used in Sidebar, SectionHeader, RecentPipelinesSection) ── */
+.divider {
+  margin: var(--spacing-sm) 4px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+/* ── Badge (used in Badge component, NavItem) ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  padding: 0 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--font-family-primary);
+  letter-spacing: 0;
+}
+
+/* ── Recent item (used in RecentPipelinesSection) ── */
+.recentItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background var(--transition-duration);
+  user-select: none;
+}
+
+.recentItem:hover {
+  background: var(--hover-bg);
+}
+
+/* ── Submenu animated expand (used in BatchSection, StreamSection) ── */
+.submenuWrap {
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Header user trigger hover (used in Header) ── */
+.userTrigger {
+  cursor: pointer;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.userTrigger:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Header logo link hover (used in Header) ── */
+.logoLink {
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.logoLink:hover {
+  opacity: 0.85;
+}

@@ -1,0 +1,10 @@
+functions-framework==3.*
+google-auth
+google-cloud-bigquery[pandas]
+google-cloud-secret-manager
+psycopg2-binary
+PyMySQL
+pymssql
+paramiko
+pandas
+pyarrow

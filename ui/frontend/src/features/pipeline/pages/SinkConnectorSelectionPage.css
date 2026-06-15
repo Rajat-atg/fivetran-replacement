@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════════════
+   SinkConnectorSelectionPage.css — Sink connector selection styling
+   ═══════════════════════════════════════════════════════════ */
+
+.sink-connector-back-container {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .sink-connector-back-container {
+  /* No specific overrides needed */
+}

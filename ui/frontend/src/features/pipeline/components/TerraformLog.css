@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════════
+   TerraformLog.css — Terraform deployment log viewer
+   ═══════════════════════════════════════════════════════════ */
+
+.terraform-log {
+  background: #080E1A;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', monospace;
+  font-size: 12.5px;
+  max-height: 300px;
+  overflow-y: auto;
+  line-height: 1.75;
+}
+
+.terraform-log-empty {
+  color: var(--text-tertiary);
+}
+
+.terraform-log-line {
+  margin-bottom: 1px;
+  animation: fadeIn 0.15s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terraform-log-line.log-line-success {
+  color: #34A853;
+}
+
+.terraform-log-line.log-line-error {
+  color: #ea4335;
+}
+
+.terraform-log-line.log-line-info {
+  color: #4dd0e1;
+}
+
+.terraform-log-line.log-line-warning {
+  color: #fbbc04;
+}
+
+.terraform-log-line.log-line-separator {
+  color: var(--text-tertiary);
+}
+
+.terraform-log-line.log-line-default {
+  color: var(--text-secondary);
+}
+
+/* Light theme overrides */
+[data-theme="light"] .terraform-log {
+  background: #f8f9fa;
+  border-color: #e0e0e0;
+}
+
+[data-theme="light"] .terraform-log-empty {
+  color: #666666;
+}
+
+[data-theme="light"] .terraform-log-line.log-line-separator {
+  color: #999999;
+}
+
+[data-theme="light"] .terraform-log-line.log-line-default {
+  color: #333333;
+}

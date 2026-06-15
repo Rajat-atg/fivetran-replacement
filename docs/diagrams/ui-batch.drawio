@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram name="Batch Wizard">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="5000" pageHeight="7000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="828" value="Batch Pipeline — Create / Configure Wizard" style="shape=pool;startSize=25;horizontal=1;fillColor=#FFFFFF;strokeColor=#B36A00;fontStyle=1;fontSize=13;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="1600" height="7000" as="geometry"/></mxCell>
+        <mxCell id="829" value="User" style="swimlane;startSize=25;horizontal=0;fillColor=#FFFFFF;strokeColor=#1565C0;fontStyle=1;fontSize=12;" vertex="1" parent="828"><mxGeometry x="0" y="25" width="400" height="6975" as="geometry"/></mxCell>
+        <mxCell id="830" value="Batch — Frontend" style="swimlane;startSize=25;horizontal=0;fillColor=#FFF3E0;strokeColor=#B36A00;fontStyle=1;fontSize=12;" vertex="1" parent="828"><mxGeometry x="400" y="25" width="400" height="6975" as="geometry"/></mxCell>
+        <mxCell id="831" value="Batch — Backend" style="swimlane;startSize=25;horizontal=0;fillColor=#FFE082;strokeColor=#B36A00;fontStyle=1;fontSize=12;" vertex="1" parent="828"><mxGeometry x="800" y="25" width="400" height="6975" as="geometry"/></mxCell>
+        <mxCell id="832" value="Infrastructure" style="swimlane;startSize=25;horizontal=0;fillColor=#FFB300;strokeColor=#7A4500;fontStyle=1;fontSize=12;" vertex="1" parent="828"><mxGeometry x="1200" y="25" width="400" height="6975" as="geometry"/></mxCell>
+        <mxCell id="833" value="Click Create Batch Pipeline" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="60" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="834" value="Show Source Connection form
+(DB type, JDBC URL, driver, GCS JAR, Secret ref)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="140" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="835" value="Enter / correct connection details" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="140" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="836" value="POST /api/v1/validate/source/db
+Open JDBC, SELECT 1, verify privilege" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="230" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="837" value="Connection valid?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="830"><mxGeometry x="70" y="300" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="838" value="POST /api/v1/batch/connections
+INSERT INTO batch_connection" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="410" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="839" value="GET /api/v1/batch/connections/{id}/tables
+Query INFORMATION_SCHEMA.TABLES on RDS" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="490" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="840" value="Show table multi-select
+(schema grouping, search)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="490" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="841" value="Check/uncheck tables" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="490" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="842" value="POST /api/v1/batch/connections/{id}/tables/conflicts
+Check global unique index" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="580" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="843" value="Conflicts?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="830"><mxGeometry x="70" y="650" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="844" value="Resolve each conflict
+(Keep / Update / Move)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="730" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="845" value="Show Batch Job Settings form
+(load_type, schedule, scd_type, BQ dataset,
+service account, Dataflow region, temp bucket)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="810" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="846" value="Enter job settings" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="810" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="847" value="GET /api/v1/batch/jobs/{job_id}
+Look up existing job by deterministic UUID-v5" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="920" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="848" value="Job exists?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="830"><mxGeometry x="70" y="990" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="849" value="Show: Tables will join existing DAG
+(dag_id_prefix, current table count)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="1070" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="850" value="POST /api/v1/batch/jobs
+INSERT INTO batch_job (UUID-v5)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1070" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="851" value="GET /api/v1/batch/connections/{id}/tables/{t}/columns
+Query INFORMATION_SCHEMA.COLUMNS, map types" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1160" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="852" value="RDS discovery
+succeeded?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="831"><mxGeometry x="70" y="1250" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="853" value="Show DDL upload form
+(paste CREATE TABLE statement)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="1330" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="854" value="Paste / upload DDL" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="1330" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="855" value="POST /api/v1/batch/columns/parse-ddl
+Parse DDL → map to BQ types" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1420" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="856" value="BQ tables.get (if BQ table exists)
+Fetch existing schema for diff" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1420" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="857" value="Show side-by-side column diff
+✓ agree  ⚠ mismatch  + new  - dropped
+(diff only if BQ table already exists)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="1510" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="858" value="Mark PK columns, watermark column,
+review / override BQ types" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="1510" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="859" value="POST /api/v1/validate/batch/table-config
+Check PK, watermark, type compatibility" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1620" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="860" value="Config valid?" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="830"><mxGeometry x="70" y="1690" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="861" value="POST /api/v1/batch/bq/tables/ensure
+Create destination + staging BQ tables if absent
+(SCD2 adds eff_from/eff_to/is_current/is_active)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1770" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="862" value="GET /api/v1/dq/rules?job_type=batch
+Load rule catalog + inherited dataset-level mappings" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1880" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="863" value="Show DQ Rules form
+(inherited rules read-only, column selector,
+rule picker, config fields from config_schema)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="1880" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="864" value="Add rule mappings per column (optional)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="1880" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="865" value="POST /api/v1/dq/mappings
+INSERT INTO dq_rule_mapping" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="1990" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="866" value="Show preview
+Table → DAG chunk mapping" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="2080" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="867" value="Confirm" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#C8E6FA;strokeColor=#1565C0;" vertex="1" parent="829"><mxGeometry x="20" y="2080" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="868" value="[1/3] POST /api/v1/batch/table-configs
+INSERT INTO batch_table_config
+→ returns table_config_id per table" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="2170" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="869" value="[2/3] POST /api/v1/batch/table-configs/{id}/columns
+INSERT INTO batch_column_config (one per table)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="2280" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="870" value="[3/3] POST /api/v1/batch/jobs/{job_id}/finalize
+UPDATE batch_job.table_count
+→ returns DAG preview" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFB300;strokeColor=#B36A00;" vertex="1" parent="831"><mxGeometry x="20" y="2390" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="871" value="POST /api/v1/batch/dags/generate
+Run generate_dags.py, produce DAG .py chunk files,
+and deploy to Composer when deploy=true" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#F57F17;strokeColor=#B36A00;" vertex="1" parent="832"><mxGeometry x="20" y="2500" width="360" height="80" as="geometry"/></mxCell>
+        <mxCell id="872" value="Show success:
+Composer DAG name(s), BQ dataset, schedule" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="2610" width="360" height="60" as="geometry"/></mxCell>
+        <mxCell id="873" value="Return to Home screen" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;verticalAlign=middle;spacingLeft=6;spacingRight=6;fillColor=#FFE082;strokeColor=#B36A00;" vertex="1" parent="830"><mxGeometry x="20" y="2700" width="360" height="50" as="geometry"/></mxCell>
+        <mxCell id="874" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="833" target="834" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="875" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="833" target="835" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="876" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="835" target="836" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="877" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="836" target="837" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="878" value="valid" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="837" target="838" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="879" value="invalid — retry" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="837" target="835" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="880" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="838" target="839" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="881" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="839" target="840" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="882" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="840" target="841" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="883" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="841" target="842" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="884" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="842" target="843" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="885" value="no conflicts" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="843" target="845" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="886" value="conflicts" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="843" target="844" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="887" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="844" target="845" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="888" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="846" target="847" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="889" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="847" target="848" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="890" value="yes" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="848" target="849" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="891" value="no — create" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="848" target="850" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="892" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="849" target="851" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="893" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="850" target="851" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="894" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="851" target="852" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="895" value="yes" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="852" target="856" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="896" value="no — fallback" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="852" target="853" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="897" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="854" target="855" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="898" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="855" target="857" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="899" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="856" target="857" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="900" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="857" target="858" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="901" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="858" target="859" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="902" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="859" target="860" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="903" value="valid" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="860" target="861" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="904" value="invalid — correct" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="860" target="858" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="905" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="861" target="862" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="906" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="862" target="863" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="907" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="863" target="864" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="908" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="864" target="865" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="909" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="865" target="866" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="910" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="867" target="868" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="911" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="868" target="869" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="912" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="869" target="870" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="913" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="870" target="871" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="914" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="871" target="872" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="915" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="872" target="873" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

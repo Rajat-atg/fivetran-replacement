@@ -1,0 +1,380 @@
+@startuml control-data-plane-tables
+title Control Plane & Data Plane — Table Relationships
+
+skinparam backgroundColor #FAFAFA
+skinparam entityBackgroundColor #DDEEFF
+skinparam entityBorderColor #336699
+skinparam defaultFontName Arial
+skinparam defaultFontSize 18
+skinparam entityFontSize 18
+skinparam entityAttributeFontSize 16
+skinparam linetype ortho
+skinparam padding 12
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam stereotypeFontSize 0
+
+' ─── Colour legend via packages ───────────────────────────────────────────
+package "Control Plane — Shared" #E8DAEF {
+
+  entity environments {
+    * env_id : UUID <<PK>>
+    --
+    name : TEXT
+    gcp_project_id : TEXT
+    region : TEXT
+    default_network : TEXT
+    created_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity pipelines {
+    * pipeline_id : UUID <<PK>>
+    --
+    env_id : UUID <<FK>>
+    name : TEXT
+    pipeline_type : TEXT
+    state : TEXT
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity deployments {
+    * deployment_id : TEXT <<PK>>
+    --
+    pipeline_id : UUID <<FK>>
+    config_version : INT
+    desired_spec_snapshot : JSONB
+    status : TEXT
+    error_message : TEXT
+    started_at : TIMESTAMP
+    ended_at : TIMESTAMP
+    triggered_by : TEXT
+  }
+
+  entity audit_log {
+    * audit_id : UUID <<PK>>
+    --
+    env_id : UUID <<FK>>
+    deployment_id : TEXT <<FK>>
+    entity_type : TEXT
+    entity_id : UUID
+    action : TEXT
+    diff : JSONB
+    created_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity login_info {
+    * user_id : UUID <<PK>>
+    --
+    login_type : TEXT
+    email : TEXT
+    password_hash : TEXT
+    oauth_id : TEXT
+    display_name : TEXT
+    avatar_url : TEXT
+    is_active : BOOLEAN
+    last_login_at : TIMESTAMP
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+  }
+}
+
+package "Control Plane — Streaming" #DDEEFF {
+
+  entity streaming_connectors {
+    * connector_id : UUID <<PK>>
+    --
+    env_id : UUID <<FK>>
+    name : TEXT
+    type : TEXT
+    config : JSONB
+    secret_ref : TEXT
+    payload_encryption_mode : TEXT
+    payload_decrypt_key_ref : TEXT
+    payload_encrypt_key_ref : TEXT
+    status : TEXT
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity streaming_pipelines {
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    source_connector_id : UUID <<FK>>
+  }
+
+  entity streaming_pipeline_policy {
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    event_id_path : TEXT
+    dedupe_id_path : TEXT
+    event_time_path : TEXT
+    dedupe_window_seconds : INT
+    generate_event_id : BOOL
+    event_id_strategy : TEXT
+  }
+
+  entity streaming_pipeline_schedule {
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    schedule_minutes : INT
+    phase_a_seconds : INT
+    function_timeout_seconds : INT
+    phase_c_seconds : INT
+    overlap_grace_seconds : INT
+    event_log_retention_days : INT
+    event_log_archive_enabled : BOOL
+    event_log_archive_table : TEXT
+    updated_at : TIMESTAMP
+    updated_by : TEXT
+  }
+
+  entity streaming_pipeline_scaling_policy {
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    enable_pubsub : BOOL
+    enable_dataflow : BOOL
+    backlog_threshold : INT
+    lag_seconds_threshold : INT
+    error_rate_threshold : DOUBLE
+    throughput_threshold_eps : INT
+    evaluation_window_seconds : INT
+    updated_at : TIMESTAMP
+    updated_by : TEXT
+  }
+
+  entity streaming_pipeline_sinks {
+    * sink_id : UUID <<PK>>
+    --
+    pipeline_id : UUID <<FK>>
+    connector_id : UUID <<FK>>
+    sink_type : TEXT
+    enabled : BOOL
+    order_index : INT
+  }
+
+  entity streaming_pipeline_runtime {
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    pubsub_topic : TEXT
+    pubsub_subscription : TEXT
+    pubsub_exactly_once_enabled : BOOL
+    dataflow_template_gcs_path : TEXT
+    dataflow_job_id : TEXT
+    service_account_email : TEXT
+    dlq_topic : TEXT
+    kms_key : TEXT
+    last_deployed_at : TIMESTAMP
+  }
+
+  entity streaming_transforms {
+    * transform_id : UUID <<PK>>
+    --
+    name : TEXT
+    type : TEXT
+    config : JSONB
+    created_at : TIMESTAMP
+    created_by : TEXT
+  }
+}
+
+package "Control Plane — Batch" #DDFFDD {
+
+  entity batch_connection {
+    * connection_id : UUID <<PK>>
+    --
+    env_id : UUID <<FK>>
+    name : TEXT
+    db_type : TEXT
+    jdbc_url : TEXT
+    driver_class : TEXT
+    driver_jar_gcs : TEXT
+    username : TEXT
+    secret_ref : TEXT
+    kms_key_ref : TEXT
+    status : TEXT
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity batch_job {
+    * job_id : UUID <<PK, FK>>
+    --
+    env_id : UUID <<FK>>
+    load_type : TEXT
+    schedule : TEXT
+    service_account : TEXT
+    dataflow_region : TEXT
+    temp_bucket : TEXT
+    subnetwork : TEXT
+    machine_type : TEXT
+    num_workers : INT
+    max_workers : INT
+    dataflow_template_gcs_path : TEXT
+    derived_dag_id_prefix : TEXT
+    table_count : INT
+    active : BOOLEAN
+  }
+
+  entity batch_table_config {
+    * table_config_id : UUID <<PK>>
+    --
+    job_id : UUID <<FK>>
+    connection_id : UUID <<FK>>
+    source_schema : TEXT
+    source_table : TEXT
+    source_query_override : TEXT
+    bq_project : TEXT
+    bq_dataset : TEXT
+    bq_table : TEXT
+    bq_staging_dataset : TEXT
+    bq_staging_table : TEXT
+    load_type : TEXT
+    scd_type : TEXT
+    merge_key : TEXT
+    incremental_column : TEXT
+    incremental_bq_aggr : TEXT
+    incremental_default : TEXT
+    scd2_effective_from_col : TEXT
+    scd2_effective_to_col : TEXT
+    scd2_is_current_col : TEXT
+    scd2_is_active_col : TEXT
+    num_workers_override : INT
+    machine_type_override : TEXT
+    active : BOOLEAN
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+    created_by : TEXT
+  }
+
+  entity batch_column_config {
+    * column_config_id : UUID <<PK>>
+    --
+    table_config_id : UUID <<FK>>
+    column_name : TEXT
+    target_data_type : TEXT
+    is_primary_key : BOOLEAN
+    is_nullable : BOOLEAN
+    is_incremental_col : BOOLEAN
+    include : BOOLEAN
+    source_cast_expr : TEXT
+    column_order : INT
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+  }
+
+  entity batch_type_map {
+    * type_map_id : SERIAL <<PK>>
+    --
+    source_db_type : TEXT
+    source_data_type : TEXT
+    bq_data_type : TEXT
+    snowflake_data_type : TEXT
+    redshift_data_type : TEXT
+    notes : TEXT
+  }
+
+}
+
+package "Data Plane — Telemetry" #FFEECC {
+
+  entity batch_run_log {
+    * run_log_id : UUID <<PK>>
+    --
+    table_config_id : UUID <<FK>>
+    dag_id : TEXT
+    task_id : TEXT
+    dag_run_id : TEXT
+    start_time : TIMESTAMP
+    end_time : TIMESTAMP
+    duration_seconds : INT
+    status : TEXT
+    rows_extracted : BIGINT
+    rows_upserted : BIGINT
+    watermark_used : TEXT
+    error_message : TEXT
+    created_at : TIMESTAMP
+  }
+
+
+  entity streaming_event_log {
+    * event_id : TEXT <<PK>>
+    * pipeline_id : UUID <<PK, FK>>
+    --
+    dedupe_id : TEXT
+    source_message_id : TEXT
+    status : TEXT
+    payload_hash : TEXT
+    payload_ref : TEXT
+    payload : TEXT
+    sink_status_pubsub : TEXT
+    sink_status_bq : TEXT
+    dlq_status : TEXT
+    last_error : TEXT
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+  }
+
+  entity streaming_instance_registry {
+    * instance_id : TEXT <<PK>>
+    --
+    pipeline_id : UUID <<FK>>
+    runtime_type : TEXT
+    status : TEXT
+    events_processed : INT
+    failures : INT
+    log_path : TEXT
+    cpu_seconds : DOUBLE
+    memory_gb_seconds : DOUBLE
+    egress_bytes : BIGINT
+    api_calls : JSONB
+    estimated_cost_usd : DOUBLE
+    started_at : TIMESTAMP
+    ended_at : TIMESTAMP
+    duration_seconds : INT
+    triggered_by : TEXT
+  }
+}
+
+' ─── Relationships ────────────────────────────────────────────────────────
+
+' shared parent
+environments ||--o{ pipelines : "env_id"
+environments ||--o{ streaming_connectors : "env_id"
+environments ||--o{ batch_connection : "env_id"
+environments ||--o{ batch_job : "env_id (denorm)"
+environments ||--o{ audit_log : "env_id"
+
+' pipelines → type-specific children (1:1)
+pipelines ||--|| streaming_pipelines : "extends (streaming)"
+pipelines ||--|| batch_job : "extends (batch)"
+pipelines ||--o{ deployments : "deployed via"
+
+' streaming connectors → pipeline + sinks
+streaming_connectors ||--o{ streaming_pipelines : "source_connector_id"
+streaming_connectors ||--o{ streaming_pipeline_sinks : "connector_id (sink)"
+
+' streaming pipeline hierarchy (1:1 extension tables use pipeline_id as PK)
+streaming_pipelines ||--|| streaming_pipeline_policy : "governed by"
+streaming_pipelines ||--|| streaming_pipeline_schedule : "scheduled by"
+streaming_pipelines ||--|| streaming_pipeline_scaling_policy : "scaled by"
+streaming_pipelines ||--o{ streaming_pipeline_sinks : "delivers to"
+streaming_pipelines ||--|| streaming_pipeline_runtime : "runtime"
+streaming_pipelines ||--o{ streaming_event_log : "writes to"
+streaming_pipelines ||--o{ streaming_instance_registry : "registers in"
+
+' deployments audit trail
+deployments ||--o{ audit_log : "deployment_id"
+
+' batch hierarchy
+batch_connection ||--o{ batch_table_config : "source for"
+batch_job ||--o{ batch_table_config : "groups"
+batch_table_config ||--o{ batch_column_config : "has columns"
+batch_table_config ||--o{ batch_run_log : "logged in"
+
+@enduml

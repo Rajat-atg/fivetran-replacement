@@ -1,0 +1,145 @@
+.google-sheets-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.google-sheets-form-fields {
+  width: 100%;
+}
+
+.google-sheets-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.google-sheets-form-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary, #8B92A7);
+  display: block;
+}
+
+.google-sheets-form-input {
+  background: var(--input-bg, #1a1d29);
+  border: 1px solid var(--border-color, #2a2d3a);
+  color: var(--text-primary, #e4e7eb);
+  border-radius: 6px;
+}
+
+.google-sheets-form-input:hover {
+  border-color: var(--border-hover, #3a3d4a);
+}
+
+.google-sheets-form-input:focus {
+  border-color: var(--primary-color, #4A90E2);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+}
+
+.google-sheets-form-input-mono {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 13px;
+}
+
+.google-sheets-form-hint {
+  font-size: 12px;
+  color: var(--text-tertiary, #6B7280);
+  line-height: 1.4;
+}
+
+.google-sheets-form-select {
+  width: 100%;
+}
+
+.google-sheets-form-select .ant-select-selector {
+  background: var(--input-bg, #1a1d29) !important;
+  border: 1px solid var(--border-color, #2a2d3a) !important;
+  color: var(--text-primary, #e4e7eb) !important;
+  border-radius: 6px !important;
+  height: 40px !important;
+  padding: 4px 11px !important;
+}
+
+.google-sheets-form-select .ant-select-selector:hover {
+  border-color: var(--border-hover, #3a3d4a) !important;
+}
+
+.google-sheets-form-select.ant-select-focused .ant-select-selector {
+  border-color: var(--primary-color, #4A90E2) !important;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1) !important;
+}
+
+.google-sheets-form-select .ant-select-arrow {
+  color: var(--text-secondary, #8B92A7);
+}
+
+.google-sheets-access-alert {
+  background: rgba(74, 144, 226, 0.1);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.google-sheets-access-alert .ant-alert-icon {
+  color: var(--primary-color, #4A90E2);
+}
+
+.google-sheets-access-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.google-sheets-service-account {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 13px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  color: var(--primary-color, #4A90E2);
+  display: inline-block;
+}
+
+.google-sheets-find-button {
+  background: var(--primary-color, #4A90E2);
+  border-color: var(--primary-color, #4A90E2);
+  color: white;
+  font-weight: 500;
+  height: 40px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.google-sheets-find-button:hover {
+  background: var(--primary-hover, #357ABD);
+  border-color: var(--primary-hover, #357ABD);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.google-sheets-range-type-group {
+  display: flex;
+  gap: 24px;
+}
+
+.google-sheets-range-type-group .ant-radio-wrapper {
+  color: var(--text-primary, #e4e7eb);
+  font-size: 14px;
+}
+
+.google-sheets-range-type-group .ant-radio-checked .ant-radio-inner {
+  border-color: var(--primary-color, #4A90E2);
+  background-color: var(--primary-color, #4A90E2);
+}
+
+.google-sheets-range-type-group .ant-radio-inner {
+  border-color: var(--border-color, #2a2d3a);
+  background: var(--input-bg, #1a1d29);
+}
+
+.google-sheets-range-type-group .ant-radio:hover .ant-radio-inner {
+  border-color: var(--primary-color, #4A90E2);
+}

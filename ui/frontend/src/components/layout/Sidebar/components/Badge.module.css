@@ -1,0 +1,26 @@
+/* .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  padding: 0 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--font-family-primary);
+  letter-spacing: 0;
+} */
+
+
+/* Badge.module.css
+   Composes from mixins — zero unique rules needed.
+   File exists only so Badge owns its class name for devtools clarity.
+*/
+
+.badge {
+  composes: badge from '@/styles/mixins.module.css';
+}

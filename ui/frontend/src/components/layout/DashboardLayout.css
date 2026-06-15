@@ -1,0 +1,15 @@
+.dashboard-layout {
+  min-height: 100vh;
+  /* background: #F5F7FA; */
+}
+
+.dashboard-main-layout {
+  margin-left: 220px;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  padding: 24px;
+  background: #F5F7FA;
+  min-height: calc(100vh - 52px);
+}

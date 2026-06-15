@@ -1,0 +1,71 @@
+/* ═══════════════════════════════════════════════════════════
+   Theme Toggle Switch
+   ═══════════════════════════════════════════════════════════ */
+
+.theme-toggle-switch {
+  width: 52px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  transition: background 0.3s ease;
+  outline: none;
+}
+
+/* Dark mode — unchecked, moon visible */
+.theme-toggle-switch.dark {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.theme-toggle-switch.dark:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Light mode — checked, sun visible */
+.theme-toggle-switch.light {
+  background: #FDB022;
+}
+
+.theme-toggle-switch.light:hover {
+  background: #F59E0B;
+}
+
+/* The sliding handle circle */
+.theme-toggle-handle {
+  position: absolute;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Handle position — dark mode (left) */
+.theme-toggle-switch.dark .theme-toggle-handle {
+  left: 2px;
+  color: #6366f1;
+}
+
+/* Handle position — light mode (right) */
+.theme-toggle-switch.light .theme-toggle-handle {
+  left: 28px;
+  color: #F59E0B;
+}
+
+/* Focus ring for accessibility */
+.theme-toggle-switch:focus-visible {
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.4);
+}
+
+/* Disabled state */
+.theme-toggle-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

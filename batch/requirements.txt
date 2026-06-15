@@ -1,0 +1,13 @@
+# Legacy batch framework
+cx_Oracle
+pyodbc
+pycryptodome
+watchdog
+
+# DAG generator + dag_util (Composer workers + local runs)
+psycopg2-binary
+requests
+pandas
+pyarrow
+google-auth
+google-cloud-bigquery[pandas]

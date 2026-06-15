@@ -1,0 +1,333 @@
+/* ─── BatchDestinationSelectPage Layout ───────────────────── */
+.batch-dest-select-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+.batch-dest-select-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.batch-dest-select-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.batch-dest-select-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ─── Card Container ──────────────────────────────────────── */
+.batch-dest-select-card {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.batch-dest-select-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.batch-dest-select-create-btn {
+  background: linear-gradient(135deg, #1a73e8, #00bcd4);
+}
+
+/* ─── Search ──────────────────────────────────────────────── */
+.batch-dest-select-search {
+  margin-bottom: 24px;
+}
+
+.batch-dest-select-search-input {
+  max-width: 400px;
+}
+
+.batch-dest-select-search-icon {
+  color: var(--text-tertiary);
+}
+
+/* ─── Empty/Error States ──────────────────────────────────── */
+.batch-dest-select-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.batch-dest-select-error {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+/* ─── Destination Grid ────────────────────────────────────── */
+.batch-dest-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* ─── Destination Card ────────────────────────────────────── */
+.batch-dest-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.batch-dest-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+}
+
+.batch-dest-card.selected {
+  border-color: var(--color-success);
+  background: rgba(52, 168, 83, 0.05);
+}
+
+.batch-dest-card.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.batch-dest-card-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(56, 189, 248, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--primary-color);
+}
+
+.batch-dest-card-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.batch-dest-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.batch-dest-card-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.batch-dest-card-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.batch-dest-card-status-dot.active {
+  background: var(--color-success);
+}
+
+.batch-dest-card-status-dot.inactive {
+  background: var(--text-tertiary);
+}
+
+.batch-dest-card-details {
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.batch-dest-card-selected-badge {
+  padding: 4px 8px;
+  background: rgba(52, 168, 83, 0.15);
+  border: 1px solid rgba(52, 168, 83, 0.3);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-success);
+  text-transform: uppercase;
+}
+
+.batch-dest-card-edit-btn {
+  flex-shrink: 0;
+}
+
+/* ─── Modal ───────────────────────────────────────────────── */
+.batch-dest-select-modal .ant-modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.batch-dest-select-modal .ant-modal-body {
+  padding: 32px;
+}
+
+.batch-dest-select-modal-title {
+  color: var(--text-primary);
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* ─── Form ────────────────────────────────────────────────── */
+.batch-dest-select-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.batch-dest-select-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.batch-dest-select-form-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.batch-dest-select-form-input,
+.batch-dest-select-form-select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.batch-dest-select-form-input:focus,
+.batch-dest-select-form-select:focus {
+  border-color: var(--primary-color);
+}
+
+.batch-dest-select-form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.batch-dest-select-form-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.batch-dest-select-form-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.4;
+}
+
+.batch-dest-select-form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.batch-dest-select-form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.batch-dest-select-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+.batch-dest-select-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.batch-dest-select-footer-right {
+  display: flex;
+  gap: 12px;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .batch-dest-select-page {
+    padding: 16px;
+  }
+
+  .batch-dest-select-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .batch-dest-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .batch-dest-card {
+    flex-wrap: wrap;
+  }
+
+  .batch-dest-select-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .batch-dest-select-footer-right {
+    width: 100%;
+  }
+}

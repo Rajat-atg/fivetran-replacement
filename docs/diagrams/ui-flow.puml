@@ -1,0 +1,256 @@
+@startuml ui-flow
+title Control Plane UI — Overview Flow
+' Detailed wizard flows are in separate files:
+'   ui-streaming.puml  →  Streaming pipeline create / deploy wizard
+'   ui-batch.puml      →  Batch pipeline create / configure wizard
+
+skinparam backgroundColor #FAFAFA
+skinparam defaultFontName Arial
+skinparam padding 12
+skinparam activityPadding 12
+skinparam nodesep 20
+skinparam ranksep 90
+skinparam SwimlaneBorderThickness 2
+skinparam SwimlaneTitleFontStyle bold
+
+' ── Lane declaration order determines left-to-right column position ──
+' Shared lanes (centre-left)
+|User|
+|#EBF5FB|Shared Frontend|
+|#D6EAF8|Shared Backend API|
+' Streaming lanes (right of shared)
+|#E8F8F5|Streaming — Frontend|
+|#A9DFBF|Streaming — Backend API|
+|#1E8449|Streaming — Infrastructure|
+' Batch lanes (rightmost)
+|#FEF9E7|Batch — Frontend|
+|#FAD7A0|Batch — Backend API|
+|#E59866|Batch — Infrastructure|
+
+' ═══════════════════════════════════════════════════════
+' SECTION 1 — SIGN UP / LOG IN  (shared lanes only)
+' ═══════════════════════════════════════════════════════
+
+|User|
+start
+:Open frontend URL;
+
+|Shared Frontend|
+:Render landing screen\n(Login / Sign Up options);
+
+|User|
+:Choose action;
+
+if (Action?) then (Sign Up)
+
+  |User|
+  :Choose signup method;
+
+  if (Signup method?) then (Google Auth)
+
+    |User|
+    :Click "Sign up with Google";
+
+    |Shared Backend API|
+    :**POST /api/v1/auth/oauth/google**\n• Verify Google OAuth ID token\n• Check email not already registered\n• INSERT INTO login_info\n  (auth_provider='google', password_hash=NULL)\n• Issue JWT (24-hour expiry);
+    if (Token valid?) then (yes)
+      if (Email already registered?) then (no)
+        :Return JWT;
+      else (yes — duplicate)
+        |Shared Frontend|
+        :Show: "Account exists. Please log in.";
+        stop
+      endif
+    else (no)
+      |Shared Frontend|
+      :Show OAuth error;
+      stop
+    endif
+
+  else (Email / Password)
+
+    |Shared Frontend|
+    :Show Sign Up form\n(email, display name, password, confirm password);
+
+    |User|
+    :Fill in details;
+
+    |Shared Backend API|
+    :**POST /api/v1/auth/signup**\n• Validate email format, password strength\n• Check email not already registered\n• Hash password with bcrypt\n• INSERT INTO login_info\n  (auth_provider='email', oauth_id=NULL)\n• Issue JWT (24-hour expiry);
+    if (Valid + unique email?) then (yes)
+      :Return JWT;
+    else (no)
+      |Shared Frontend|
+      :Show inline validation errors\nor "Email in use. Please log in.";
+      stop
+    endif
+
+  endif
+
+else (Log In)
+
+  |User|
+  :Choose login method;
+
+  if (Login method?) then (Google Auth)
+
+    |User|
+    :Click "Sign in with Google";
+
+    |Shared Backend API|
+    :**POST /api/v1/auth/oauth/google**\n• Verify Google OAuth ID token\n• Look up existing login_info by oauth_id / email\n• Issue JWT (24-hour expiry);
+    if (Token valid + account exists?) then (yes)
+      :Return JWT;
+    else (no)
+      |Shared Frontend|
+      :Show: "No account found. Please sign up."\nor OAuth error;
+      stop
+    endif
+
+  else (Email / Password)
+
+    |Shared Frontend|
+    :Show Login form\n(email, password);
+
+    |User|
+    :Enter email + password;
+
+    |Shared Backend API|
+    :**POST /api/v1/auth/login**\n• Look up login_info by email\n• Verify bcrypt password hash\n• Issue JWT (24-hour expiry);
+    if (Credentials valid?) then (yes)
+      :Return JWT;
+    else (no)
+      |Shared Frontend|
+      :Show: "Invalid email or password"\nor "No account found.";
+      stop
+    endif
+
+  endif
+
+endif
+
+' ═══════════════════════════════════════════════════════
+' SECTION 2 — HOME SCREEN  (shared lanes only)
+' ═══════════════════════════════════════════════════════
+
+|Shared Frontend|
+:Store JWT in memory;
+:Render Home screen\n• Create Streaming Pipeline button\n• Create Batch Pipeline button\n• Left sidebar: Dashboard | DQ Rules | Settings;
+
+|User|
+:Choose action from Home screen or left sidebar;
+
+if (Action?) then (Dashboard — left sidebar)
+
+  ' ── Dashboard ───────────────────────────────────────
+  |Shared Backend API|
+  :**GET /api/v1/pipelines** [NEW]\n• Query pipelines table (streaming + batch)\n• Return list with status, last run, schedule;
+
+  |Shared Frontend|
+  :Render Dashboard\n(list of all pipelines:\nname, type, status, last run, schedule);
+
+  |User|
+  :Select a pipeline;
+
+  |Shared Backend API|
+  :**GET /api/v1/pipelines/{pipeline_id}** [NEW]\n• Fetch pipeline config\n• Fetch recent run log entries\n• Fetch deployment history;
+
+  |Shared Frontend|
+  :Show Pipeline Detail page\n(config summary, run log, deployment history);
+
+  |User|
+  :Choose pipeline action;
+
+  if (Pipeline action?) then (Edit)
+    |Shared Frontend|
+    :Open pipeline wizard pre-filled\nwith current config;
+    note right
+      Re-enters the
+      Streaming or Batch
+      wizard flow below
+    end note
+    stop
+
+  elseif (Rollback?) then (Rollback)
+    |Shared Backend API|
+    :**POST /api/v1/deployments/{deployment_id}/rollback**\n• terraform destroy scoped to deployment tfvars\n• deployments.status = ROLLED_BACK\n• Append to audit_log;
+    stop
+
+  elseif (Pause / Resume?) then (Pause / Resume)
+    |Shared Backend API|
+    :**PATCH /api/v1/pipelines/{pipeline_id}/schedule**\n• Toggle streaming_pipeline_schedule.paused\n• Pause / resume Cloud Scheduler job;
+    stop
+
+  elseif (Edit DQ Rules?) then (Edit DQ Rules)
+    |Shared Backend API|
+    :**GET /api/v1/dq/rules?job_type=...**\n• Load rule catalog for pipeline type;
+    :**GET /api/v1/dq/mappings?pipeline_id=...**\n  or GET /api/v1/dq/mappings?table_config_id=...\n• Load current rule mappings;
+
+    |Shared Frontend|
+    :Show DQ Rules editor\n(column list, current mappings,\nrule picker, config fields);
+
+    |User|
+    :Add / update / remove rule mappings;
+
+    |Shared Backend API|
+    :**POST /api/v1/dq/mappings** (add)\n:**PUT /api/v1/dq/mappings/{id}** (update config)\n:**DELETE /api/v1/dq/mappings/{id}** (remove);
+    stop
+
+  else (Destroy)
+    |Shared Backend API|
+    :**POST /api/v1/pipelines/{pipeline_id}/destroy**\n• terraform destroy\n• pipelines.state = deleted\n• Append to audit_log;
+    stop
+  endif
+
+' ═══════════════════════════════════════════════════════
+' SECTION 3 — STREAMING WIZARD
+' Full detail: docs/diagrams/ui-streaming.puml
+' ═══════════════════════════════════════════════════════
+
+elseif (Create Streaming Pipeline?) then (Create Streaming Pipeline)
+
+  |Streaming — Frontend|
+  :**Streaming pipeline wizard**\n[S1] Validate SQS source\n     POST /api/v1/validate/source/sqs\n[S2] Validate sinks + ensure GCS bucket\n     POST /api/v1/validate/sinks\n     POST /api/v1/storage/buckets/ensure\n[S3] Schedule\n[S4] DQ rules\n     GET  /api/v1/dq/rules?job_type=streaming\n     POST /api/v1/dq/mappings\n[S5] Review & Deploy (async)\n     POST /api/v1/deployments\n     POST /api/v1/deployments/insert\n     GET  /api/v1/deployments/{id} (poll);
+  note right
+    Full wizard detail:
+    docs/diagrams/ui-streaming.puml
+  end note
+
+  |Streaming — Frontend|
+  :Show success screen\nFunction URL, BQ table, Pub/Sub topic;
+
+' ═══════════════════════════════════════════════════════
+' SECTION 4 — BATCH WIZARD
+' Full detail: docs/diagrams/ui-batch.puml
+' ═══════════════════════════════════════════════════════
+
+else (Create Batch Pipeline)
+
+  |Batch — Frontend|
+  :**Batch pipeline wizard**\n[B1] Validate + save DB connection\n     POST /api/v1/validate/source/db\n     POST /api/v1/batch/connections\n[B2] Select tables + conflict check\n     GET  /api/v1/batch/connections/{id}/tables\n     POST /api/v1/batch/connections/{id}/tables/conflicts\n[B3] Job settings (auto-derived job_id)\n     GET  /api/v1/batch/jobs/{job_id}\n     POST /api/v1/batch/jobs\n[B4] Column discovery + diff + validate + BQ provision\n     GET  /api/v1/batch/connections/{id}/tables/{t}/columns\n     POST /api/v1/batch/columns/parse-ddl (fallback)\n     POST /api/v1/validate/batch/table-config\n     POST /api/v1/batch/bq/tables/ensure\n[B5] DQ rules\n     GET  /api/v1/dq/rules?job_type=batch\n     POST /api/v1/dq/mappings\n[B6] Save config (3 steps)\n     POST /api/v1/batch/table-configs\n     POST /api/v1/batch/table-configs/{id}/columns\n     POST /api/v1/batch/jobs/{job_id}/finalize\n[B7] Generate + deploy DAGs\n     POST /api/v1/batch/dags/generate (deploy=true);
+  note right
+    Full wizard detail:
+    docs/diagrams/ui-batch.puml
+  end note
+
+  |Batch — Frontend|
+  :Show success screen\nComposer DAG name, BQ dataset;
+
+endif
+
+' ═══════════════════════════════════════════════════════
+' SECTION 5 — RETURN TO HOME
+' ═══════════════════════════════════════════════════════
+
+|Shared Frontend|
+:Return to Home screen;
+note right
+  New pipeline visible in
+  Dashboard (left sidebar)
+end note
+
+|User|
+:Use Dashboard (left sidebar)\nto view / edit / pause /\nrollback / destroy pipelines;
+
+stop
+@enduml

@@ -1,0 +1,195 @@
+/* ═══════════════════════════════════════════════════════════
+   BatchConnectionsPage.css — Consolidated Batch Connections Styles
+   Used by: BatchConnectionsPage.jsx & BatchConnectionSelectPage.jsx
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Page Layout ─────────────────────────────────────────── */
+.batch-connections-page {
+  padding: 24px;
+  min-height: 100vh;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Header Section ─────────────────────────────────────── */
+.batch-connections-header {
+  margin-bottom: 24px;
+}
+
+.batch-connections-title {
+  margin: 0 !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+.batch-connections-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.batch-connections-create-btn {
+  font-weight: 600;
+}
+
+/* ─── Content Card ───────────────────────────────────────── */
+.batch-connections-content {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.batch-connections-content .ant-card-body {
+  padding: 20px;
+}
+
+/* ─── Toolbar ───────────────────────────────────────────── */
+.batch-connections-toolbar {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.batch-connections-search-input {
+  width: 320px;
+}
+
+.batch-connections-search-icon {
+  color: var(--text-tertiary);
+}
+
+.batch-connections-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.batch-connections-filter-select {
+  width: 140px;
+}
+
+/* ─── Table Container ───────────────────────────────────── */
+
+
+/* ─── Table Customization ───────────────────────────────── */
+.batch-connections-table .ant-table {
+  background: transparent;
+}
+
+.batch-connections-table .ant-table-thead > tr > th {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-primary);
+  padding: 12px 16px;
+}
+
+.batch-connections-table .ant-table-tbody > tr {
+  transition: background-color 0.2s ease;
+}
+
+.batch-connections-table .ant-table-tbody > tr:hover > td {
+  background: var(--bg-card-hover) !important;
+}
+
+.batch-connections-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  padding: 14px 16px;
+}
+
+.batch-connections-table-row {
+  cursor: pointer;
+}
+
+/* ─── Table Cell Content ──────────────────────────────────── */
+.batch-connection-name {
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono);
+}
+
+.batch-connection-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.batch-connection-source-icon {
+  color: var(--color-primary);
+  font-size: 16px;
+}
+
+.batch-connection-jdbc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary) !important;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* white-space: nowrap; */
+}
+
+.batch-connection-date {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+/* ─── Action Buttons ──────────────────────────────────────── */
+.batch-connection-action-btn {
+  padding: 4px 8px;
+  height: auto;
+  min-width: 32px;
+}
+
+.batch-connection-action-btn:hover {
+  background: var(--bg-hover) !important;
+}
+
+/* ─── Error State ─────────────────────────────────────────── */
+.batch-connections-error {
+  margin: 40px 0;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .batch-connections-page {
+    padding: 16px;
+  }
+
+  .batch-connections-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .batch-connections-toolbar {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .batch-connections-search-input {
+    width: 100%;
+  }
+
+  .batch-connection-jdbc {
+    max-width: 150px;
+  }
+}

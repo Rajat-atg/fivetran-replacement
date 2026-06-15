@@ -1,0 +1,136 @@
+/* BatchConfirmPage.css */
+
+.batch-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.batch-review-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.batch-review-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.batch-review-value {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.batch-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.batch-success-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.batch-success-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #34a853;
+  margin-bottom: 0.25rem;
+}
+
+.batch-success-sub {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+.batch-save-progress {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.batch-save-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.batch-save-step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.batch-save-step-circle.pending {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.batch-save-step-circle.active {
+  border-color: #1a73e8;
+  background: rgba(26, 115, 232, 0.15);
+  color: #1a73e8;
+}
+
+.batch-save-step-circle.done {
+  border-color: #34a853;
+  background: rgba(52, 168, 83, 0.2);
+  color: #34a853;
+}
+
+.batch-save-step-circle.error {
+  border-color: #ea4335;
+  background: rgba(234, 67, 53, 0.2);
+  color: #ea4335;
+}
+
+.batch-save-step-label {
+  font-size: 0.72rem;
+  margin-top: 0.4rem;
+  font-weight: 400;
+}
+
+.batch-save-step-label.active {
+  font-weight: 600;
+}
+
+.batch-save-step-connector {
+  flex: 1;
+  height: 2px;
+  min-width: 24px;
+  margin: 0 4px;
+  margin-bottom: 20px;
+  transition: background 0.4s ease;
+}
+
+.batch-save-step-connector.pending {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.batch-save-step-connector.done {
+  background: #34a853;
+}

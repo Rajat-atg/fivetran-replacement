@@ -1,0 +1,177 @@
+/* ═══════════════════════════════════════════════════════════
+   SourceTypeGrid.css — Source type selection grid component
+   ═══════════════════════════════════════════════════════════ */
+
+.source-type-grid-container {
+  width: 100%;
+}
+
+.source-type-grid-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.source-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.source-type-card {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid var(--border-primary);
+  border-radius: 12px;
+  cursor: pointer;
+  opacity: 1;
+  transition: all 0.18s;
+  position: relative;
+  box-shadow: none;
+}
+
+.source-type-card.active {
+  background: rgba(26, 115, 232, 0.1);
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2), 0 4px 16px rgba(26, 115, 232, 0.1);
+}
+
+.source-type-card.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.source-type-card:not(.disabled):not(.active):hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.source-type-badge {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.source-type-badge.badge-active {
+  background: rgba(52, 168, 83, 0.12);
+  color: #34A853;
+}
+
+.source-type-badge.badge-coming-soon {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-tertiary);
+}
+
+.source-type-badge.badge-selected {
+  border: 1px solid #1a73e8;
+}
+
+.source-type-card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.source-type-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.source-type-icon.icon-active {
+  background: rgba(26, 115, 232, 0.15);
+}
+
+.source-type-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.source-type-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.source-type-name.name-active {
+  color: var(--text-primary);
+}
+
+.source-type-desc {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.source-type-checkmark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.source-type-checkmark-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1a73e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .source-type-grid-header {
+  color: #666666;
+}
+
+[data-theme="light"] .source-type-card {
+  background: #ffffff;
+  border-color: #e0e0e0;
+}
+
+[data-theme="light"] .source-type-card.active {
+  background: rgba(26, 115, 232, 0.08);
+  border-color: #1a73e8;
+}
+
+[data-theme="light"] .source-type-card:not(.disabled):not(.active):hover {
+  background: #f5f5f5;
+  border-color: #cccccc;
+}
+
+[data-theme="light"] .source-type-badge.badge-coming-soon {
+  background: #f0f0f0;
+  color: #666666;
+}
+
+[data-theme="light"] .source-type-icon {
+  background: #f5f5f5;
+}
+
+[data-theme="light"] .source-type-icon.icon-active {
+  background: rgba(26, 115, 232, 0.12);
+}
+
+[data-theme="light"] .source-type-name {
+  color: #333333;
+}
+
+[data-theme="light"] .source-type-desc {
+  color: #666666;
+}

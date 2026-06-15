@@ -1,0 +1,58 @@
+/* .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-duration);
+  user-select: none;
+}
+
+.header:hover {
+  background: var(--hover-bg-subtle);
+}
+
+.label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-family-primary);
+  margin-bottom: 0;
+}
+
+.chevron {
+  color: var(--icon-color-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.divider {
+  margin: var(--spacing-sm) 4px;
+  border-top: 1px solid var(--sidebar-border);
+} */
+
+
+/* SectionHeader.module.css
+   Composes from mixins — minimal unique rules.
+*/
+
+.header {
+  composes: sectionHeader from '@/styles/mixins.module.css';
+}
+
+.label {
+  composes: sectionLabel from '@/styles/mixins.module.css';
+}
+
+.chevron {
+  composes: iconMuted from '@/styles/mixins.module.css';
+}
+
+.divider {
+  composes: divider from '@/styles/mixins.module.css';
+}

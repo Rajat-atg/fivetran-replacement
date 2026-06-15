@@ -1,0 +1,114 @@
+{
+  "name": "Batch JDBC To BigQuery",
+  "description": "Reads rows from a source RDBMS using credentials resolved from Secret Manager at Dataflow runtime and writes them to a BigQuery staging table.",
+  "parameters": [
+    {
+      "name": "db_type",
+      "label": "Database Type",
+      "helpText": "Supported values: mysql, postgres, mssql.",
+      "isOptional": false
+    },
+    {
+      "name": "jdbc_url",
+      "label": "JDBC URL",
+      "helpText": "Source JDBC connection string.",
+      "isOptional": false
+    },
+    {
+      "name": "username",
+      "label": "Username",
+      "helpText": "Optional explicit DB username. When omitted, the template reads username from the Secret Manager payload.",
+      "isOptional": true
+    },
+    {
+      "name": "secret_ref",
+      "label": "Secret Manager Ref",
+      "helpText": "Full Secret Manager version path containing source DB credentials.",
+      "isOptional": false
+    },
+    {
+      "name": "query",
+      "label": "Source Query",
+      "helpText": "SQL query to execute against the source database.",
+      "isOptional": false
+    },
+    {
+      "name": "output_table",
+      "label": "Output Table",
+      "helpText": "BigQuery table in project:dataset.table form.",
+      "isOptional": false
+    },
+    {
+      "name": "bigquery_temp_dir",
+      "label": "BigQuery Temp Directory",
+      "helpText": "Temporary GCS directory used by Beam file loads.",
+      "isOptional": true
+    },
+    {
+      "name": "fetch_size",
+      "label": "Fetch Size",
+      "helpText": "Number of rows fetched from JDBC per batch.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "connection_mode",
+      "label": "Connection Mode",
+      "helpText": "Source connection mode. Supported values: direct, ssh_tunnel.",
+      "isOptional": true,
+      "regexes": ["^(direct|ssh_tunnel)$"]
+    },
+    {
+      "name": "jump_host",
+      "label": "SSH Jump Host",
+      "helpText": "Public bastion host or IP used when connection_mode=ssh_tunnel.",
+      "isOptional": true
+    },
+    {
+      "name": "jump_port",
+      "label": "SSH Jump Port",
+      "helpText": "SSH port on the bastion host.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "jump_user",
+      "label": "SSH Jump User",
+      "helpText": "SSH username for the bastion host.",
+      "isOptional": true
+    },
+    {
+      "name": "jump_private_key_secret_ref",
+      "label": "SSH Private Key Secret",
+      "helpText": "Full Secret Manager version path containing the bastion SSH private key PEM.",
+      "isOptional": true
+    },
+    {
+      "name": "tunnel_target_host_override",
+      "label": "Tunnel Target Host Override",
+      "helpText": "Optional remote database host reached from the bastion. Defaults to the JDBC host.",
+      "isOptional": true
+    },
+    {
+      "name": "tunnel_target_port_override",
+      "label": "Tunnel Target Port Override",
+      "helpText": "Optional remote database port reached from the bastion. Defaults to the JDBC port.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "tunnel_connect_timeout_sec",
+      "label": "Tunnel Connect Timeout Seconds",
+      "helpText": "SSH tunnel connection timeout in seconds.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "tunnel_keepalive_sec",
+      "label": "Tunnel Keepalive Seconds",
+      "helpText": "SSH keepalive interval in seconds.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    }
+  ]
+}

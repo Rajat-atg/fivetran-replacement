@@ -1,0 +1,20 @@
+project_id = "atg-event-streaming-platform"
+region = "asia-south1"
+location = "asia-south1"
+vpc_name = "vpc-atg-eve-str-pipe"
+subnet_name = "subnet-atg-eve-str-pipe"
+subnet_cidr = "10.10.0.0/24"
+terraform_deployer_member = "serviceAccount:terraform-deployer@atg-event-streaming-platform.iam.gserviceaccount.com"
+create_shared_network_resources = false
+
+aws_sqs_queue_url = "https://sqs.<region>.amazonaws.com/<account>/<queue>"
+aws_region = "ap-south-1"
+aws_access_key_token = ""
+aws_secret_key_token = ""
+aws_token_signing_key = ""
+source_bucket_name = ""
+source_zip_path = ""
+deploy_control_plane = true
+deploy_pipeline = false
+deploy_small_extractor = false
+deploy_api_gateway = false

@@ -1,0 +1,14 @@
+# Enforce LF line endings on all platforms.
+# Prevents CRLF issues when Windows users (autocrlf=true) run bash scripts.
+
+*.sh        text eol=lf
+*.py        text eol=lf
+*.sql       text eol=lf
+*.tf        text eol=lf
+*.tfvars    text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.md        text eol=lf
+*.puml      text eol=lf
+*.txt       text eol=lf

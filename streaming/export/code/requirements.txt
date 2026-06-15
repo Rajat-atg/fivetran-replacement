@@ -1,0 +1,10 @@
+boto3
+psycopg2-binary==2.9.10
+google-cloud-bigquery
+google-cloud-pubsub
+google-cloud-secret-manager
+PyJWT
+functions-framework
+pytz
+python-dotenv
+jsonschema

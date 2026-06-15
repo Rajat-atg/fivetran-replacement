@@ -1,0 +1,42 @@
+{
+  "_comment": "Configuration for the batch DAG generator. Edit values before running generate_dags.py.",
+
+  "max_tables_per_dag": 50,
+  "size_history_window": 4,
+  "size_downgrade_safety_factor": 0.8,
+
+  "dag_start_date": "2024-01-01",
+
+  "output_dir": "batch/dags/generated",
+
+  "pg_conn_str_env_var": "CONTROL_PLANE_PG_URL",
+  "_pg_comment": "Name of the env var that holds the PostgreSQL DSN for the control-plane DB. Example value: postgresql://user:pass@host:5432/control_plane",
+
+  "repo_root_env_var": "BATCH_REPO_ROOT",
+  "_repo_comment": "Name of the env var set on Composer workers pointing to the repo root. Used by generated DAGs to locate batch.utilities.*",
+
+  "guard_retries": 0,
+  "guard_retry_delay_minutes": 5,
+
+  "schedule_labels": {
+    "_comment": "Human-readable label for each cron expression, used in the Airflow DAG ID.",
+    "@once":      "once",
+    "@daily":     "daily",
+    "@weekly":    "weekly",
+    "@monthly":   "monthly",
+    "0 2 * * *":  "daily_0200",
+    "0 6 * * *":  "daily_0600",
+    "0 8 * * *":  "daily_0800",
+    "0 22 * * *": "daily_2200",
+    "0 0 * * 1":  "weekly_mon",
+    "0 0 1 * *":  "monthly"
+  },
+
+  "gcp": {
+    "_comment": "Required when using --deploy. Set project_id and composer_dags_bucket before deploying.",
+    "project_id":            "",
+    "composer_dags_bucket":  "gs://your-composer-bucket/dags",
+    "composer_environment":  "",
+    "composer_location":     ""
+  }
+}

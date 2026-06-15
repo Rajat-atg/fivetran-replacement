@@ -1,0 +1,109 @@
+/* ============================================================
+   AppLayout.css — DataBridge App Shell (Theme-aware)
+   ============================================================ */
+
+/* ── Root layout ───────────────────────────────────────────── */
+.db-app-layout.ant-layout {
+  min-height: 100vh;
+  /* background: linear-gradient(56deg, #030304 0%, #090d13 50%, #0b162a 100%) !important; */
+  /* background: var(--bg-primary) !important; */
+  transition: background-color 0.3s ease;
+}
+
+/* Dark theme gradient */
+[data-theme="dark"] .db-app-layout.ant-layout {
+  /* background: linear-gradient(56deg, #030304 0%, #090d13 50%, #0b162a 100%) !important; */
+}
+
+/* Light theme solid color */
+[data-theme="light"] .db-app-layout.ant-layout {
+  /* background: var(--bg-primary) !important; */
+}
+
+/* ── Main column (right of sidebar) ───────────────────────── */
+.db-main-layout.ant-layout {
+  background: transparent !important;
+  transition: margin-left 0.25s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Page content ──────────────────────────────────────────── */
+.db-main-content.ant-layout-content {
+  flex: 1;
+  margin-top: 80px; /* height of fixed header */
+  overflow-y: auto;
+  background: transparent !important;
+}
+
+/* ── Light theme card styling ──────────────────────────────── */
+[data-theme="light"] .ant-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .ant-card-head {
+  background: var(--bg-card) !important;
+  border-bottom-color: var(--border-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .ant-card-head-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .ant-card-body {
+  color: var(--text-primary) !important;
+}
+
+/* ── Light theme table styling ─────────────────────────────── */
+[data-theme="light"] .ant-table {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .ant-table-thead > tr > th {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-primary) !important;
+}
+
+[data-theme="light"] .ant-table-tbody > tr > td {
+  border-bottom-color: var(--border-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .ant-table-tbody > tr:hover > td {
+  background: var(--bg-tertiary) !important;
+}
+
+/* ── Light theme form styling ──────────────────────────────── */
+[data-theme="light"] .ant-form-item-label > label {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .ant-input,
+[data-theme="light"] .ant-input-affix-wrapper,
+[data-theme="light"] .ant-select-selector {
+  background: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .ant-input::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* ── Light theme button styling ────────────────────────────── */
+[data-theme="light"] .ant-btn-default {
+  /* background: var(--bg-card) !important; */
+  /* border-color: var(--border-primary) !important; */
+  /* color: var(--text-primary) !important; */
+}
+
+[data-theme="light"] .ant-btn-default:hover {
+  border-color: var(--border-hover) !important;
+  color: var(--color-primary) !important;
+}

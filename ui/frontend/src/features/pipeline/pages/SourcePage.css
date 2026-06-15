@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════
+   SourcePage.css — Source configuration page specific styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 2-col grid ───────────────────────────────────────────── */
+.source-page-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+/* ── Queue URL toggle section ─────────────────────────────── */
+.source-page-auth-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.source-page-auth-toggle-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.source-page-auth-toggle-hint {
+  font-size: 11px;
+  color: var(--text-tertiary, #9CA3AF);
+  font-style: italic;
+}
+
+/* ── Edit mode bucket lock ────────────────────────────────── */
+.source-page-edit-bucket-lock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(52, 168, 83, 0.08);
+  border: 1px solid rgba(52, 168, 83, 0.2);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.source-page-edit-bucket-lock-label {
+  color: #34A853;
+  font-weight: 600;
+}
+
+.source-page-edit-bucket-lock-value {
+  font-family: 'Courier New', monospace;
+  color: var(--text-secondary);
+}
+
+/* ── Light theme overrides ────────────────────────────────── */
+[data-theme="light"] .source-page-edit-bucket-lock-label {
+  color: #34A853;
+}
+
+[data-theme="light"] .source-page-edit-bucket-lock-value {
+  color: #6B7280;
+}
+
+[data-theme="light"] .source-page-auth-toggle-label {
+  color: #6B7280;
+}
+
+[data-theme="light"] .source-page-auth-toggle-hint {
+  color: #9CA3AF;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .source-page-grid-2col {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

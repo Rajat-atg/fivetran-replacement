@@ -1,0 +1,68 @@
+.audit-page {
+  width: 100%;
+  padding: 24px;
+}
+
+.audit-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.audit-page-header h2 {
+  margin: 0 0 4px;
+}
+
+.audit-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border, #d9d9d9);
+  border-radius: 6px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #1f2937);
+  cursor: pointer;
+}
+
+.audit-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(160px, 220px) minmax(180px, 260px);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.audit-table {
+  margin-top: 12px;
+}
+
+.audit-entity-id,
+.audit-diff {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audit-diff {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .audit-page {
+    padding: 16px;
+  }
+
+  .audit-page-header {
+    flex-direction: column;
+  }
+
+  .audit-filters {
+    grid-template-columns: 1fr;
+  }
+}

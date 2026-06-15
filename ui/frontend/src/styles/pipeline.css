@@ -1,0 +1,804 @@
+/* ═══════════════════════════════════════════════════════════
+   Pipeline Pages — Enhanced UI Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Page Container ─────────────────────────────────────── */
+.pipeline-page {
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Header Section ─────────────────────────────────────── */
+.pipeline-header {
+  margin-bottom: 16px;
+}
+
+.pipeline-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px !important;
+  font-size: 24px !important;
+}
+
+.pipeline-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+  margin-bottom: 0 !important;
+}
+
+/* ─── Edit Mode Banner ───────────────────────────────────── */
+.pipeline-edit-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  background: rgba(74, 144, 226, 0.08);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pipeline-edit-banner-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.pipeline-edit-banner-label {
+  color: #4A90E2;
+  font-weight: 700;
+}
+
+.pipeline-edit-banner-text {
+  color: var(--text-tertiary);
+}
+
+.pipeline-edit-banner-code {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+/* ─── Configuration Card ─────────────────────────────────── */
+.pipeline-config-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+.pipeline-config-card:hover {
+  border-color: var(--border-hover);
+}
+
+/* ─── Card Header ────────────────────────────────────────── */
+.pipeline-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color, rgba(255,255,255,0.08));
+}
+
+.pipeline-card-logo {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pipeline-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pipeline-card-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ─── Form Items Spacing ─────────────────────────────────── */
+.pipeline-config-card .ant-form-item {
+  margin-bottom: 12px;
+}
+
+.pipeline-config-card .ant-form-item-label {
+  padding-bottom: 4px;
+}
+
+.pipeline-config-card .ant-form-item-label > label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  height: auto;
+}
+
+.pipeline-config-card .ant-form-item-extra {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ─── Auth Method Selector ───────────────────────────────── */
+.pipeline-auth-section {
+  margin-bottom: 12px;
+}
+
+.pipeline-auth-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pipeline-auth-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pipeline-auth-option {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-primary);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.pipeline-auth-option:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.pipeline-auth-option.active {
+  background: rgba(74, 144, 226, 0.14);
+  border-color: #4A90E2;
+  color: #7cb7ff;
+}
+
+/* ─── Warning Notice ─────────────────────────────────────── */
+.pipeline-warning-notice {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 152, 0, 0.06);
+  border: 1px solid rgba(255, 152, 0, 0.18);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #FBBC04;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pipeline-warning-notice-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ─── Info Notice ────────────────────────────────────────── */
+.pipeline-info-notice {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(74, 144, 226, 0.06);
+  border: 1px solid rgba(74, 144, 226, 0.2);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pipeline-info-notice-icon {
+  color: #4A90E2;
+  flex-shrink: 0;
+}
+
+/* ─── Divider ────────────────────────────────────────────── */
+.pipeline-divider {
+  border-top: 1px solid var(--border-primary);
+  padding-top: 12px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* ─── Queue URL Preview ──────────────────────────────────── */
+.pipeline-url-preview {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  word-break: break-all;
+}
+
+/* ─── Test Connection Section ────────────────────────────── */
+.pipeline-test-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.pipeline-test-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ─── Action Buttons ─────────────────────────────────────── */
+.pipeline-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pipeline-action-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ─── Sink Tabs ──────────────────────────────────────────── */
+.pipeline-sink-tabs {
+  margin-bottom: 0;
+}
+
+.pipeline-sink-tabs .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.pipeline-sink-tabs .ant-tabs-tab {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pipeline-sink-tabs .ant-tabs-tab-active {
+  color: var(--color-primary);
+}
+
+/* ─── Bucket Badge ───────────────────────────────────────── */
+.pipeline-bucket-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.pipeline-bucket-badge.locked {
+  background: rgba(74, 144, 226, 0.06);
+  border: 1px solid rgba(74, 144, 226, 0.25);
+}
+
+.pipeline-bucket-badge.confirmed {
+  background: rgba(52, 168, 83, 0.06);
+  border: 1px solid rgba(52, 168, 83, 0.2);
+}
+
+.pipeline-bucket-badge-label {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.pipeline-bucket-badge-label.locked {
+  color: #4A90E2;
+}
+
+.pipeline-bucket-badge-label.confirmed {
+  color: #34a853;
+}
+
+.pipeline-bucket-badge-value {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.pipeline-bucket-badge-action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--color-primary);
+  padding: 0;
+  font-family: inherit;
+}
+
+.pipeline-bucket-badge-action:hover {
+  text-decoration: underline;
+}
+
+/* ─── Sink Selection Cards ───────────────────────────────── */
+.pipeline-sink-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pipeline-sink-card {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pipeline-sink-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.pipeline-sink-card.selected {
+  background: rgba(26, 115, 232, 0.10);
+  border-color: var(--color-primary);
+}
+
+.pipeline-sink-card-content {
+  flex: 1;
+}
+
+.pipeline-sink-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pipeline-sink-card-details {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* ─── Pipeline Summary ───────────────────────────────────── */
+.pipeline-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.pipeline-summary-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.pipeline-summary-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pipeline-summary-box {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.pipeline-summary-box.source {
+  background: rgba(255, 152, 0, 0.07);
+  border-color: rgba(255, 152, 0, 0.15);
+}
+
+.pipeline-summary-box.sink {
+  background: rgba(26, 115, 232, 0.07);
+  border-color: rgba(26, 115, 232, 0.15);
+}
+
+.pipeline-summary-box-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.pipeline-summary-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pipeline-summary-box-detail {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+.pipeline-summary-arrow {
+  font-size: 20px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ─── Deployment Output ──────────────────────────────────── */
+.pipeline-deployment-output {
+  background: var(--bg-card);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.pipeline-deployment-output.running {
+  border: 1px solid rgba(26, 115, 232, 0.35);
+}
+
+.pipeline-deployment-output.success {
+  border: 1px solid rgba(52, 168, 83, 0.3);
+}
+
+.pipeline-deployment-output.error {
+  border: 1px solid rgba(234, 67, 53, 0.3);
+}
+
+.pipeline-deployment-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.pipeline-deployment-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.pipeline-deployment-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pipeline-deployment-status-dot {
+  font-size: 10px;
+}
+
+.pipeline-deployment-status-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pipeline-deployment-body {
+  padding: 12px 16px;
+}
+
+/* ─── Status Messages ────────────────────────────────────── */
+.pipeline-status-message {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pipeline-status-message.error {
+  background: rgba(234, 67, 53, 0.06);
+  border: 1px solid rgba(234, 67, 53, 0.2);
+}
+
+.pipeline-status-message.success {
+  background: rgba(52, 168, 83, 0.06);
+  border: 1px solid rgba(52, 168, 83, 0.2);
+}
+
+.pipeline-status-message-icon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pipeline-status-message-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pipeline-status-message-title.error {
+  color: #ea4335;
+}
+
+.pipeline-status-message-title.success {
+  color: var(--color-success);
+}
+
+.pipeline-status-message-text {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ─── Modal Customization ────────────────────────────────── */
+.pipeline-modal .ant-modal-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+}
+
+.pipeline-modal .ant-modal-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-primary);
+  padding: 16px 20px;
+}
+
+.pipeline-modal .ant-modal-title {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pipeline-modal .ant-modal-body {
+  padding: 16px 20px;
+}
+
+/* ─── Bucket Modal Options ───────────────────────────────── */
+.pipeline-bucket-option {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.pipeline-bucket-option:hover {
+  background: var(--bg-card-hover);
+}
+
+.pipeline-bucket-option.active {
+  background: rgba(26, 115, 232, 0.10);
+  border-color: var(--color-primary);
+}
+
+.pipeline-bucket-option-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.pipeline-bucket-option-header.expanded {
+  margin-bottom: 12px;
+}
+
+.pipeline-bucket-option-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.pipeline-bucket-option.active .pipeline-bucket-option-radio {
+  border-color: var(--color-primary);
+}
+
+.pipeline-bucket-option-radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.pipeline-bucket-option-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.pipeline-bucket-option-description {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .pipeline-page {
+    padding: 12px 16px;
+  }
+
+  .pipeline-config-card {
+    padding: 16px;
+  }
+
+  .pipeline-summary-flow {
+    flex-direction: column;
+  }
+
+  .pipeline-summary-arrow {
+    transform: rotate(90deg);
+  }
+
+  .pipeline-actions {
+    flex-direction: column;
+  }
+}
+
+/* ─── Select Dropdown Dark Theme Fix ─────────────────────── */
+.pipeline-page .ant-select-dropdown,
+.pipeline-config-card .ant-select-dropdown {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-primary) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.pipeline-page .ant-select-item,
+.pipeline-config-card .ant-select-item {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+.pipeline-page .ant-select-item-option-selected,
+.pipeline-config-card .ant-select-item-option-selected {
+  background: var(--bg-card-hover) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+.pipeline-page .ant-select-item-option-active,
+.pipeline-config-card .ant-select-item-option-active {
+  background: var(--bg-card-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.pipeline-page .ant-select-item-option-disabled,
+.pipeline-config-card .ant-select-item-option-disabled {
+  color: var(--text-tertiary) !important;
+  opacity: 0.5;
+}
+
+.pipeline-page .rc-virtual-list,
+.pipeline-config-card .rc-virtual-list {
+  background: var(--bg-card) !important;
+}
+
+.pipeline-page .ant-select-item-empty,
+.pipeline-config-card .ant-select-item-empty {
+  color: var(--text-tertiary) !important;
+}
+
+.pipeline-page .ant-select-dropdown .ant-select-selection-search-input,
+.pipeline-config-card .ant-select-dropdown .ant-select-selection-search-input {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-primary) !important;
+}
+
+/* ─── Saved Sink/Source Select Dropdown ──────────────────── */
+.pipeline-saved-sink-select,
+.pipeline-saved-source-select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pipeline-saved-sink-select:hover,
+.pipeline-saved-source-select:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pipeline-saved-sink-select:focus,
+.pipeline-saved-source-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.pipeline-saved-sink-select:disabled,
+.pipeline-saved-source-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pipeline-saved-sink-select option,
+.pipeline-saved-source-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 8px 12px;
+}
+
+/* ─── Monospace Input ────────────────────────────────────── */
+.pipeline-monospace-input,
+.pipeline-monospace-input input {
+  font-family: 'Courier New', Consolas, Monaco, monospace !important;
+  font-size: 12px;
+}
+
+/* ─── Field Label with Tooltip ───────────────────────────── */
+.pipeline-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pipeline-field-required {
+  color: #ff4d4f;
+  margin-right: 2px;
+}
+
+.pipeline-field-tooltip-icon {
+  font-size: 12px;
+  color: var(--text-tertiary, #9CA3AF);
+  cursor: default;
+}
+
+.pipeline-form-hint {
+  font-size: 11px;
+  color: var(--text-tertiary, #9CA3AF);
+}
+

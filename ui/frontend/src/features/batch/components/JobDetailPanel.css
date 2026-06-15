@@ -1,0 +1,116 @@
+.job-detail-panel {
+  width: 320px;
+  background: #fff;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  overflow-y: auto;
+  height: calc(100vh - 52px);
+  position: fixed;
+  right: 0;
+  top: 52px;
+}
+
+.job-detail-panel.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.config-section {
+  margin-bottom: 16px;
+}
+
+.config-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.column-table {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.column-header,
+.column-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.column-row {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.dq-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.recent-runs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.run-item {
+  padding: 12px;
+  background: #F5F7FA;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.run-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.current-run {
+  margin-top: 12px;
+  padding: 12px;
+  background: #F5F7FA;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

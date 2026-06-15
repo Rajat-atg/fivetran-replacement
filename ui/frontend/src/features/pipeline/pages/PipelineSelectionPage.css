@@ -1,0 +1,145 @@
+/* ─── PipelineSelectionPage Layout ────────────────────────── */
+.pipeline-selection-page {
+  min-height: 100vh;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-primary);
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+.pipeline-selection-header {
+  text-align: center;
+  margin-bottom: 48px;
+  max-width: 600px;
+}
+
+.pipeline-selection-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.pipeline-selection-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── Cards Grid ──────────────────────────────────────────── */
+.pipeline-selection-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 400px));
+  gap: 32px;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ─── Card ────────────────────────────────────────────────── */
+.pipeline-selection-card {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 32px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.pipeline-selection-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-color: var(--primary-color);
+}
+
+.pipeline-selection-card.selected {
+  border-color: var(--primary-color);
+  background: rgba(56, 189, 248, 0.05);
+}
+
+/* ─── Card Icon ───────────────────────────────────────────── */
+.pipeline-selection-card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 24px;
+  transition: transform 0.3s ease;
+}
+
+.pipeline-selection-card:hover .pipeline-selection-card-icon {
+  transform: scale(1.1);
+}
+
+.pipeline-selection-card-icon.batch-icon {
+  background: rgba(139, 92, 246, 0.15);
+  color: #8b5cf6;
+}
+
+.pipeline-selection-card-icon.stream-icon {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--primary-color);
+}
+
+/* ─── Card Content ────────────────────────────────────────── */
+.pipeline-selection-card-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.pipeline-selection-card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ─── Card Features ───────────────────────────────────────── */
+.pipeline-selection-card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pipeline-selection-card-features li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 8px 0;
+  padding-left: 24px;
+  position: relative;
+}
+
+.pipeline-selection-card-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .pipeline-selection-page {
+    padding: 32px 16px;
+  }
+
+  .pipeline-selection-cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pipeline-selection-card {
+    padding: 24px;
+  }
+
+  .pipeline-selection-title {
+    font-size: 28px;
+  }
+}

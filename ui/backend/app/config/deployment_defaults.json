@@ -1,0 +1,24 @@
+{
+  "terraform_deployer_member_env_var": "TERRAFORM_DEPLOYER_MEMBER",
+  "source_object_name": "artifacts/code.zip",
+  "source_zip_path": "../streaming/export/code.zip",
+  "scheduler": {
+    "enabled": true,
+    "paused": true,
+    "cron": "*/25 * * * *",
+    "timezone": "Etc/UTC",
+    "job_name_template": "{pipeline_prefix}-event-streaming-platform-job-{deployment_suffix}"
+  },
+  "runtime": {
+    "function_name_template": "{pipeline_prefix}-event-streaming-platform-fn"
+  },
+  "control_plane": {
+    "orchestrator_service_name_template": "orchestrator-{pipeline_prefix}",
+    "orchestrator_service_name": "streaming-orchestrator"
+  },
+  "database": {
+    "instance_name_template": "{pipeline_prefix}-pg",
+    "name_template": "{pipeline_prefix}_{project_suffix}_db",
+    "user_template": "{pipeline_prefix}_{project_suffix}_user"
+  }
+}

@@ -1,0 +1,14 @@
+/* ─── Signup Page Specific Styles ────────────────────────────── */
+
+.signup-error-alert {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.signup-icon {
+  flex-shrink: 0;
+}
+
+.signup-submit-item {
+  margin-top: 8px;
+}

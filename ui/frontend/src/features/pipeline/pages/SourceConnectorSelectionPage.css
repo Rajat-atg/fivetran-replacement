@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════════════
+   SourceConnectorSelectionPage.css — Source connector selection styling
+   ═══════════════════════════════════════════════════════════ */
+
+.source-connector-back-container {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .source-connector-back-container {
+  /* No specific overrides needed */
+}

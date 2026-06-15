@@ -1,0 +1,951 @@
+/* ── Batch Pipeline Wizard Styles ─────────────────────────────── */
+
+/* Layout */
+.batch-wizard {
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.batch-page-header {
+  /* margin-bottom: 0.25rem; */
+}
+
+.batch-page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.batch-page-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Step Bar ─────────────────────────────────────────────────── */
+.batch-step-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.batch-step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.batch-step-node.done {
+  cursor: pointer;
+}
+
+.batch-step-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.batch-step-circle.done {
+  background: #34a853;
+  border: 2px solid #34a853;
+}
+
+.batch-step-circle.active {
+  background: #1a73e8;
+  border: 2px solid #1a73e8;
+  box-shadow: 0 0 16px rgba(26, 115, 232, 0.45);
+}
+
+.batch-step-circle.idle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.batch-step-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.batch-step-label.done {
+  color: #34a853;
+}
+
+.batch-step-label.active {
+  color: #1a73e8;
+}
+
+.batch-step-label.idle {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.batch-step-connector {
+  flex: 1;
+  height: 2px;
+  margin: 0 8px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  transition: background 0.4s;
+}
+
+/* ── Form Cards ───────────────────────────────────────────────── */
+.batch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.batch-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.batch-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.batch-form-grid.cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.batch-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.batch-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.batch-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.batch-input {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.batch-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.batch-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+.batch-select {
+  appearance: none;
+  background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.4)'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 0.6rem 2.2rem 0.6rem 0.85rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.batch-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+.batch-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.batch-textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: "JetBrains Mono", monospace, inherit;
+  font-size: 0.82rem;
+}
+
+/* ── Status Pills ─────────────────────────────────────────────── */
+.batch-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.batch-status.success {
+  background: rgba(52, 168, 83, 0.12);
+  border: 1px solid rgba(52, 168, 83, 0.3);
+  color: #34a853;
+}
+
+.batch-status.error {
+  background: rgba(234, 67, 53, 0.1);
+  border: 1px solid rgba(234, 67, 53, 0.3);
+  color: #ea4335;
+}
+
+.batch-status.info {
+  background: rgba(26, 115, 232, 0.1);
+  border: 1px solid rgba(26, 115, 232, 0.25);
+  color: #4a90e2;
+}
+
+/* ── Tables Selection ─────────────────────────────────────────── */
+.batch-table-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.batch-table-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.batch-table-list::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 2px;
+}
+
+.batch-table-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.batch-table-row:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.batch-table-row.selected {
+  background: rgba(26, 115, 232, 0.08);
+  border-color: rgba(26, 115, 232, 0.35);
+}
+
+.batch-table-name {
+  font-family: "JetBrains Mono", monospace, inherit;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.batch-table-schema {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.batch-conflict-tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(251, 188, 4, 0.15);
+  border: 1px solid rgba(251, 188, 4, 0.3);
+  color: #fbbc04;
+}
+
+/* ── Column Table ─────────────────────────────────────────────── */
+.batch-col-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.batch-col-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-card);
+}
+/* ── Column Table Scrollable Body ─────────────────────────────── */
+.batch-col-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-secondary);
+}
+
+.batch-col-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.batch-col-table tr:hover td {
+  background: var(--bg-card-hover);
+}
+
+.batch-col-name {
+  font-family: "JetBrains Mono", monospace, inherit;
+  color: var(--text-primary);
+}
+
+.batch-col-type {
+  color: var(--color-primary);
+  font-family: "JetBrains Mono", monospace, inherit;
+}
+
+/* ── Checkbox ─────────────────────────────────────────────────── */
+.batch-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #1a73e8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+.batch-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-primary);
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.batch-tab {
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+
+.batch-tab:hover {
+  color: var(--text-secondary);
+}
+
+.batch-tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ── Action Buttons ───────────────────────────────────────────── */
+.batch-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  /* padding-top: 0.75rem; */
+}
+
+.batch-actions-right {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.batch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.batch-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.batch-btn-primary {
+  background: linear-gradient(135deg, #1a73e8, #00bcd4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+}
+
+.batch-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.45);
+  transform: translateY(-1px);
+}
+
+.batch-btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.batch-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.batch-btn-ghost {
+  background: transparent;
+  color: var(--text-tertiary);
+  border: none;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+.batch-btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.batch-btn-danger {
+  background: rgba(234, 67, 53, 0.1);
+  color: #ea4335;
+  border: 1px solid rgba(234, 67, 53, 0.25);
+}
+
+.batch-btn-danger:hover:not(:disabled) {
+  background: rgba(234, 67, 53, 0.18);
+}
+
+.batch-btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8rem;
+  
+}
+
+/* ── DQ Rule Grid ─────────────────────────────────────────────── */
+.batch-dq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.batch-dq-rule-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.batch-dq-rule-desc {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  line-height: 1.4;
+}
+
+.batch-dq-rule-cat {
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(26, 115, 232, 0.15);
+  color: #4a90e2;
+  white-space: nowrap;
+}
+
+/* ── Review Summary (Confirm) ────────────────────────────────── */
+.batch-review-section {
+  margin-bottom: 0;
+}
+
+.batch-review-section+.batch-review-section {
+  margin-top: 0.5rem;
+}
+
+.batch-review-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-tertiary);
+  margin-bottom: 0.35rem;
+}
+
+.batch-review-value {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.batch-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.batch-review-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.batch-audit-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: rgba(0, 188, 212, 0.08);
+  border: 1px solid rgba(0, 188, 212, 0.2);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: rgba(0, 188, 212, 0.9);
+}
+
+/* ── Success State ────────────────────────────────────────────── */
+.batch-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.batch-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(52, 168, 83, 0.15);
+  border: 2px solid rgba(52, 168, 83, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  animation: batch-pop 0.4s ease;
+}
+
+@keyframes batch-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.batch-success-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.batch-success-sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────── */
+.batch-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: batch-spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes batch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Misc ─────────────────────────────────────────────────────── */
+.batch-divider {
+  height: 1px;
+  background: var(--border-primary);
+  margin: 1rem 0;
+}
+
+.batch-empty {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--text-tertiary);
+  font-size: 0.88rem;
+}
+
+.batch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(26, 115, 232, 0.12);
+  border: 1px solid rgba(26, 115, 232, 0.25);
+  color: #4a90e2;
+}
+
+.batch-tag.green {
+  background: rgba(52, 168, 83, 0.12);
+  border-color: rgba(52, 168, 83, 0.25);
+  color: #34a853;
+}
+
+.batch-tag.yellow {
+  background: rgba(251, 188, 4, 0.12);
+  border-color: rgba(251, 188, 4, 0.25);
+  color: #fbbc04;
+}
+
+.batch-toggle-btn-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.batch-toggle-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-tertiary);
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.batch-toggle-btn.active {
+  background: rgba(26, 115, 232, 0.15);
+  border-color: rgba(26, 115, 232, 0.45);
+  color: var(--color-primary);
+}
+
+/* ── Settings Drawer ────────────────────────────────────────────── */
+.batch-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.batch-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  background: var(--bg-secondary);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-primary);
+}
+
+.batch-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.batch-drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.batch-drawer-close:hover {
+  color: var(--text-primary);
+}
+
+.batch-drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.batch-drawer-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 1rem;
+}
+
+/* Schema Accordion Header */
+.batch-schema-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.batch-schema-header:first-child {
+  margin-top: 0;
+}
+
+.batch-schema-tables-container {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.batch-schema-tables-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.batch-schema-tables-container::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 2px;
+}
+
+.batch-schema-header:hover {
+  background: var(--bg-card-hover);
+}
+
+.batch-schema-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.batch-schema-count {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.batch-schema-icon-btn {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: auto;
+}
+
+.batch-schema-icon-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+
+.batch-schema-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── DQ Rule Cards (enhanced) ─────────────────────────────────── */
+.batch-dq-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.batch-dq-rule:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.batch-dq-rule.selected {
+  background: rgba(26, 115, 232, 0.07);
+  border-color: rgba(26, 115, 232, 0.38);
+}
+
+/* ── DQ Config Panel (inline beneath card) ────────────────────── */
+.batch-dq-config-panel {
+  width: 100%;
+  padding: 0.9rem 1rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(26, 115, 232, 0.2);
+  animation: batch-config-slide 0.18s ease;
+  box-sizing: border-box;
+}
+
+@keyframes batch-config-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.batch-dq-config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.batch-dq-config-field:last-child {
+  margin-bottom: 0;
+}
+
+.batch-dq-config-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.batch-dq-config-input {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* ── DQ Preset Chips ─────────────────────────────────────────── */
+.batch-dq-preset-btn {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-card);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.batch-dq-preset-btn:hover {
+  background: rgba(26, 115, 232, 0.15);
+  border-color: rgba(26, 115, 232, 0.4);
+  color: #7dd3fc;
+}
+
+/* ── Schema Tabs ─────────────────────────────────────────────── */
+.batch-schema-tab {
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.6);
+  fontSize: 0.85rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.batch-schema-tab:hover {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.batch-schema-tab.active {
+  background: rgba(26, 115, 232, 0.15);
+  border-bottom: 2px solid #1a73e8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.batch-schema-tab.active:hover {
+  background: rgba(26, 115, 232, 0.2);
+}

@@ -1,0 +1,205 @@
+# =============================================================================
+# Local test stack for the batch pipeline DAG generator.
+#
+# Services
+# --------
+#   control-plane-db  — PostgreSQL 15 seeded with schema + test data (11 tables,
+#                       all load types: FULL_LOAD, INCREMENTAL+SCD1, INCREMENTAL+SCD2,
+#                       both Dataflow and Cloud Function routing paths).
+#   airflow-init      — One-shot container that initialises the Airflow metadata DB
+#                       and creates the default admin user.
+#   airflow-scheduler — Parses DAGs and drives task scheduling.
+#   airflow-webserver — Airflow UI on http://localhost:8080  (admin / admin)
+#
+# Quick start
+# -----------
+#   # 1. Generate DAGs first (needs the control-plane DB to be up)
+#   docker compose -f batch/tests/docker-compose.test.yml up control-plane-db -d
+#   export CONTROL_PLANE_PG_URL="postgresql://cp_user:cp_password@localhost:5433/control_plane"
+#   python batch/dag_generator/generate_dags.py
+#
+#   # 2. Bring up Airflow
+#   docker compose -f batch/tests/docker-compose.test.yml up -d
+#
+#   # 3. Run the pytest validation suite
+#   pytest batch/tests/test_scripts/test_dag_generator.py -v
+#
+#   # 4. Tear down
+#   docker compose -f batch/tests/docker-compose.test.yml down -v
+# =============================================================================
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.9.2-python3.11
+  environment:
+    # Install missing providers at container startup.
+    # apache-airflow-providers-google ships DataflowStartFlexTemplateOperator
+    # but its dataflow module imports from apache.beam, which is a separate
+    # provider not bundled in the base image.
+    _PIP_ADDITIONAL_REQUIREMENTS: >-
+      apache-airflow-providers-apache-beam==5.4.0
+      apache-airflow-providers-google==10.17.0
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-meta-db:5432/airflow
+    AIRFLOW__CORE__FERNET_KEY: "81HqDtbqAywKSOumSha3BhWNOdQ26slT6K0YaZeZyPs="
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+    AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
+    # ── control-plane connection (read by generated DAGs via Variable fallback) ──
+    CONTROL_PLANE_PG_URL: "postgresql://cp_user:cp_password@control-plane-db:5432/control_plane"
+    BATCH_REPO_ROOT: /opt/airflow/repo
+    # ── small-table extractor (stubbed for local testing) ──
+    # Use the Docker service name — 'localhost' inside a container refers to
+    # the container itself, not the host or other services.
+    SMALL_EXTRACTOR_CF_URL: "http://stub-extractor:8090/extract"
+    # ── GCP credentials for BQ/Dataflow tasks ──
+    # Mount your ADC credentials file and set this path to allow
+    # truncate_bigquery_table and check_dataflow_extract_size to authenticate.
+    # Generate with: gcloud auth application-default login
+    # Then uncomment the GOOGLE_APPLICATION_CREDENTIALS line and the
+    # ~/.config/gcloud volume below.
+    # GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/.config/gcloud/application_default_credentials.json
+  volumes:
+    # Generated DAGs are written here by generate_dags.py.
+    # run_local_test.sh copies dag_util.py into this directory before starting
+    # Airflow, mirroring what generate_dags.py --deploy does on real Composer.
+    # A nested file-level bind mount into an already-mounted directory is not
+    # supported by Docker — hence dag_util.py is copied, not mounted.
+    - ../../batch/dags/generated:/opt/airflow/dags
+    # Repo root on sys.path so batch.utilities.* imports resolve
+    - ../..:/opt/airflow/repo:ro
+    - airflow_logs:/opt/airflow/logs
+    # Uncomment to mount your ADC credentials for BQ/Dataflow tasks:
+    - ~/.config/gcloud:/home/airflow/.config/gcloud:ro
+  depends_on:
+    airflow-meta-db:
+      condition: service_healthy
+    control-plane-db:
+      condition: service_healthy
+    stub-extractor:
+      condition: service_healthy
+
+services:
+  # ---------------------------------------------------------------------------
+  # Control-plane PostgreSQL  — schema + batch test seed loaded automatically
+  # Port 5433 on the host (avoids clash with a local Postgres on 5432)
+  # ---------------------------------------------------------------------------
+  control-plane-db:
+    image: postgres:15
+    container_name: cp_db_test
+    environment:
+      POSTGRES_DB: control_plane
+      POSTGRES_USER: cp_user
+      POSTGRES_PASSWORD: cp_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - cp_db_data:/var/lib/postgresql/data
+      # Init scripts run in alphabetical order on first start
+      - ../../db/schema/control_plane_data_plane.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../dag_generator/samples/seed_batch_test_data.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cp_user -d control_plane"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  # ---------------------------------------------------------------------------
+  # Airflow metadata PostgreSQL  (separate DB from the control plane)
+  # ---------------------------------------------------------------------------
+  airflow-meta-db:
+    image: postgres:15
+    container_name: airflow_meta_db_test
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+    volumes:
+      - airflow_meta_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  # ---------------------------------------------------------------------------
+  # Small-extractor stub  — replaces the real Cloud Function for local testing.
+  # Accepts POST /extract and returns {"status":"ok","rows_extracted":42,...}.
+  # GET /health returns 200 so the healthcheck can gate the Airflow services.
+  # ---------------------------------------------------------------------------
+  stub-extractor:
+    image: python:3.11-slim
+    container_name: stub_extractor_test
+    command: python /app/stub_extractor.py
+    volumes:
+      - ./stub_extractor.py:/app/stub_extractor.py:ro
+    ports:
+      - "8090:8090"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8090/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Airflow init  — runs once, creates the metadata DB tables + admin user
+  # ---------------------------------------------------------------------------
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow_init_test
+    # Override the Airflow image entrypoint so Docker runs bash directly.
+    # The default /entrypoint script intercepts CMD and expects an Airflow
+    # subcommand as the first token — passing "bash" causes exit 127.
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate &&
+        airflow users create \
+          --username admin \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
+          --email admin@test.local \
+          --password admin &&
+        airflow variables set CONTROL_PLANE_PG_URL \
+          'postgresql://cp_user:cp_password@control-plane-db:5432/control_plane' &&
+        airflow variables set small_extractor_cf_url 'http://stub-extractor:8090/extract'
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  # Airflow scheduler  — parses DAGs and triggers tasks
+  # ---------------------------------------------------------------------------
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow_scheduler_test
+    command: scheduler
+    restart: unless-stopped
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  # ---------------------------------------------------------------------------
+  # Airflow webserver  — UI at http://localhost:8080  (admin / admin)
+  # ---------------------------------------------------------------------------
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow_webserver_test
+    command: webserver
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  cp_db_data:
+  airflow_meta_data:
+  airflow_logs:

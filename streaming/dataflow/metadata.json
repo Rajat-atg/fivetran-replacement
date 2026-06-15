@@ -1,0 +1,100 @@
+{
+  "name": "Streaming SQS→BQ Ingestion",
+  "description": "Reads events from an intermediate Pub/Sub relay topic (populated by the Cloud Function SQS relay) and writes validated, DQ-checked events to BigQuery. One job per streaming pipeline in Dataflow mode.",
+  "parameters": [
+    {
+      "name": "pipeline_id",
+      "label": "Pipeline ID",
+      "helpText": "UUID of the streaming pipeline in streaming_pipelines. Used to load contracts, DQ rules, and write instance registry rows.",
+      "isOptional": false
+    },
+    {
+      "name": "subscription",
+      "label": "Pub/Sub Subscription",
+      "helpText": "Full Pub/Sub subscription path for the intermediate relay topic (projects/{project}/subscriptions/relay-sub-{fn}).",
+      "isOptional": false
+    },
+    {
+      "name": "bq_dataset",
+      "label": "BigQuery Dataset",
+      "helpText": "Destination BigQuery dataset ID.",
+      "isOptional": false
+    },
+    {
+      "name": "bq_table",
+      "label": "BigQuery Table",
+      "helpText": "Destination BigQuery table ID within bq_dataset.",
+      "isOptional": false
+    },
+    {
+      "name": "project_id",
+      "label": "GCP Project ID",
+      "helpText": "GCP project that hosts the BigQuery destination and this Dataflow job.",
+      "isOptional": false
+    },
+    {
+      "name": "pg_host",
+      "label": "PostgreSQL Host",
+      "helpText": "Private IP or hostname for the control-plane PostgreSQL database.",
+      "isOptional": false
+    },
+    {
+      "name": "pg_db",
+      "label": "PostgreSQL Database",
+      "helpText": "Control-plane PostgreSQL database name.",
+      "isOptional": false
+    },
+    {
+      "name": "pg_user",
+      "label": "PostgreSQL User",
+      "helpText": "Control-plane PostgreSQL database user.",
+      "isOptional": false
+    },
+    {
+      "name": "pg_password_secret_id",
+      "label": "PostgreSQL Password Secret",
+      "helpText": "Full Secret Manager version resource name containing the PostgreSQL password.",
+      "isOptional": false
+    },
+    {
+      "name": "dq_project",
+      "label": "Data Quality Project",
+      "helpText": "GCP project that hosts Data Quality stored procedures. Defaults to project_id.",
+      "isOptional": true
+    },
+    {
+      "name": "dq_dataset",
+      "label": "Data Quality Dataset",
+      "helpText": "BigQuery dataset that hosts Data Quality stored procedures. Defaults to DataQuality.",
+      "isOptional": true
+    },
+    {
+      "name": "contract_failure_refresh_seconds",
+      "label": "Contract Refresh Window",
+      "helpText": "Fallback throttle window, in seconds, for refreshing streaming_data_contracts after the first contract validation failure. platform_config.streaming_contract_failure_refresh_seconds takes precedence.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "worker_machine_type",
+      "label": "Worker Machine Type",
+      "helpText": "Dataflow worker machine type (e.g. n1-standard-2). Defaults to n1-standard-2.",
+      "isOptional": true,
+      "regexes": ["^[a-z][a-z0-9\\-]+$"]
+    },
+    {
+      "name": "min_num_workers",
+      "label": "Minimum Workers",
+      "helpText": "Minimum number of Dataflow workers for autoscaling.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    },
+    {
+      "name": "max_num_workers",
+      "label": "Maximum Workers",
+      "helpText": "Maximum number of Dataflow workers for autoscaling.",
+      "isOptional": true,
+      "regexes": ["^[0-9]+$"]
+    }
+  ]
+}

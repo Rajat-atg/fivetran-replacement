@@ -1,0 +1,173 @@
+/* ── Dashboard Charts Container ──────────────────────────────────────────────*/
+.dashboard-charts {
+  width: 100%;
+}
+
+.dashboard-charts__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+/* ── Chart Cards ─────────────────────────────────────────────────────────────*/
+.dashboard-charts__card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-primary) !important;
+  border-radius: 10px !important;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Light theme chart cards */
+[data-theme="light"] .dashboard-charts__card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.dashboard-charts__card .ant-card-head {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  padding: 16px 20px;
+  min-height: auto;
+}
+
+/* Light theme card header */
+[data-theme="light"] .dashboard-charts__card .ant-card-head {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.dashboard-charts__card .ant-card-head-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .dashboard-charts__card .ant-card-head-title {
+  color: #111827;
+}
+
+.dashboard-charts__card .ant-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Chart Styling ───────────────────────────────────────────────────────────*/
+.dashboard-charts__card .g2-plot {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.dashboard-charts__card .g2-plot-container {
+  width: 100% !important;
+}
+
+/* ── Ant Design Plots Theme Overrides ────────────────────────────────────────*/
+.dashboard-charts__card .g2-tooltip {
+  background: rgba(0, 0, 0, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dashboard-charts__card .g2-tooltip-title {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.dashboard-charts__card .g2-tooltip-list-item {
+  color: #fff !important;
+}
+
+/* Light theme tooltip */
+[data-theme="light"] .dashboard-charts__card .g2-tooltip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-tooltip-title {
+  color: #111827 !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-tooltip-list-item {
+  color: #374151 !important;
+}
+
+/* ── Legend Styling ──────────────────────────────────────────────────────────*/
+.dashboard-charts__card .g2-legend {
+  background: transparent !important;
+}
+
+.dashboard-charts__card .g2-legend-item-text {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-legend-item-text {
+  color: #6B7280 !important;
+}
+
+/* ── Axis Labels ─────────────────────────────────────────────────────────────*/
+.dashboard-charts__card .g2-axis-label {
+  color: var(--text-tertiary) !important;
+  font-size: 12px !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-axis-label {
+  color: #9CA3AF !important;
+}
+
+.dashboard-charts__card .g2-axis-line {
+  stroke: var(--border-secondary) !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-axis-line {
+  stroke: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ── Grid Lines ──────────────────────────────────────────────────────────────*/
+.dashboard-charts__card .g2-grid-line {
+  stroke: var(--border-secondary) !important;
+  stroke-dasharray: 4, 4 !important;
+}
+
+[data-theme="light"] .dashboard-charts__card .g2-grid-line {
+  stroke: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ── Responsive Design ───────────────────────────────────────────────────────*/
+@media (max-width: 1200px) {
+  .dashboard-charts__card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-charts__card {
+    min-height: 240px;
+  }
+
+  .dashboard-charts__card .ant-card-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-charts__card {
+    min-height: 200px;
+  }
+
+  .dashboard-charts__card .ant-card-body {
+    padding: 12px;
+  }
+
+  .dashboard-charts__card .ant-card-head-title {
+    font-size: 12px;
+  }
+}

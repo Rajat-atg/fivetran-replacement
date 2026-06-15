@@ -1,0 +1,155 @@
+/* 
+
+.sider {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100vh;
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid var(--sidebar-border);
+  z-index: 300;
+  overflow: hidden;
+  transition: width var(--transition-duration) ease !important;
+}
+
+.sider :global(.ant-layout-sider-children) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.nav {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-sm);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav::-webkit-scrollbar {
+  width: 3px;
+}
+
+.nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+
+.divider {
+  margin: var(--spacing-sm) 4px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.footer {
+  padding: var(--spacing-sm);
+  border-top: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+.collapseBtn {
+  width: 100% !important;
+  height: 34px !important;
+  background: var(--button-bg) !important;
+  border: 1px solid var(--button-border) !important;
+  border-radius: var(--border-radius-md) !important;
+  color: var(--text-secondary) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all var(--transition-duration) !important;
+  box-shadow: none !important;
+}
+
+.collapseBtn:hover {
+  background: var(--button-bg-hover) !important;
+  border-color: var(--button-border-hover) !important;
+  color: var(--text-primary-hover) !important;
+} */
+
+
+/* Sidebar.module.css
+   Only styles unique to the Sidebar shell itself.
+   Nav items, badges, headers all live in their own modules.
+*/
+/* Sidebar.module.css
+   Only styles unique to the Sidebar shell itself.
+   Nav items, badges, headers all live in their own modules.
+*/
+
+/* ── Ant Layout.Sider shell ── */
+.sider {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100vh;
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid var(--sidebar-border);
+  z-index: 300;
+  overflow: hidden;
+  transition: width var(--transition-duration) ease !important;
+}
+
+.sider :global(.ant-layout-sider-children) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Scrollable nav area ── */
+.nav {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-sm);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav::-webkit-scrollbar       { width: 3px; }
+.nav::-webkit-scrollbar-track { background: transparent; }
+.nav::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+
+/* ── Divider between sections ── */
+.divider {
+  composes: divider from '@/styles/mixins.module.css';
+}
+
+/* ── Footer collapse button ── */
+.footer {
+  padding: var(--spacing-sm);
+  border-top: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+/* Ant Button needs !important to override antd defaults */
+.collapseBtn {
+  width: 100% !important;
+  height: 34px !important;
+  background: var(--button-bg) !important;
+  border: 1px solid var(--button-border) !important;
+  border-radius: var(--border-radius-md) !important;
+  color: var(--text-secondary) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all var(--transition-duration) !important;
+  box-shadow: none !important;
+}
+
+.collapseBtn:hover {
+  background: var(--button-bg-hover) !important;
+  border-color: var(--button-border-hover) !important;
+  color: var(--text-primary-hover) !important;
+}

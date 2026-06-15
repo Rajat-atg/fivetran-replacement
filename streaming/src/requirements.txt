@@ -1,0 +1,11 @@
+boto3
+psycopg[binary]
+psycopg2-binary
+google-cloud-bigquery
+google-cloud-pubsub
+google-cloud-secret-manager
+PyJWT
+functions-framework
+pytz
+python-dotenv
+jsonschema

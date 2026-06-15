@@ -1,0 +1,752 @@
+/* ============================================================
+   DataBridge — LoginPage.css
+   Font: Sora (display) + DM Sans (body)
+   Theme: Deep Navy · GCP Blue · Teal accent · Glassmorphism
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --db-navy-950: #060d1f;
+  --db-navy-900: #0b1629;
+  --db-navy-800: #0f1e38;
+  --db-navy-700: #162340;
+  --db-navy-600: #1d2d50;
+
+  --db-blue-600: #0d60c8;
+  --db-blue-500: #1a73e8;
+  --db-blue-400: #4e96f5;
+  --db-blue-300: #7eb4ff;
+  --db-blue-glow: rgba(26, 115, 232, 0.38);
+
+  --db-teal-500: #00bcd4;
+  --db-teal-400: #26d0e0;
+  --db-teal-glow: rgba(0, 188, 212, 0.25);
+
+  --db-white: #ffffff;
+  --db-gray-100: #e8edf5;
+  --db-gray-200: #c8d0de;
+  --db-gray-400: #7f8fa8;
+  --db-gray-500: #546072;
+  --db-gray-600: #3a4558;
+
+  --db-card-bg: rgba(15, 30, 56, 0.76);
+  --db-card-border: rgba(255, 255, 255, 0.08);
+  --db-input-bg: rgba(6, 13, 31, 0.65);
+  --db-input-border: rgba(255, 255, 255, 0.10);
+  --db-input-border-focus: rgba(26, 115, 232, 0.70);
+
+  --db-radius-card: 20px;
+  --db-radius-input: 10px;
+  --db-radius-btn: 10px;
+
+  --db-transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+.db-login-page {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: var(--db-navy-950);
+}
+
+/* ── Background Layers ─────────────────────────────────────── */
+.db-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.db-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 62% at 14% 52%, rgba(26, 115, 232, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 68% at 86% 18%, rgba(0, 188, 212, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 42% 38% at 72% 86%, rgba(26, 115, 232, 0.07) 0%, transparent 55%),
+    linear-gradient(158deg, #060d1f 0%, #0b1629 45%, #0d1b36 100%);
+}
+
+.db-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom right, transparent 8%, black 32%, black 68%, transparent 92%);
+  mask-image: linear-gradient(to bottom right, transparent 8%, black 32%, black 68%, transparent 92%);
+}
+
+.db-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.db-bg-orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -110px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(26, 115, 232, 0.19) 0%, transparent 70%);
+  animation: dbOrbFloat 9s ease-in-out infinite;
+}
+
+.db-bg-orb-2 {
+  width: 330px;
+  height: 330px;
+  bottom: -80px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(0, 188, 212, 0.15) 0%, transparent 70%);
+  animation: dbOrbFloat 9s ease-in-out infinite;
+  animation-delay: -3.5s;
+}
+
+.db-bg-orb-3 {
+  width: 250px;
+  height: 250px;
+  top: 32%;
+  right: 26%;
+  background: radial-gradient(circle, rgba(26, 115, 232, 0.08) 0%, transparent 70%);
+  animation: dbOrbFloat 9s ease-in-out infinite;
+  animation-delay: -6s;
+}
+
+@keyframes dbOrbFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-22px) scale(1.05);
+  }
+}
+
+/* ── Panels ────────────────────────────────────────────────── */
+.db-left-panel {
+  flex: 1.20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px 56px 60px 72px;
+  position: relative;
+  z-index: 2;
+}
+
+.db-panel-divider {
+  width: 1px;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.07) 18%,
+      rgba(255, 255, 255, 0.07) 82%,
+      transparent 100%);
+}
+
+.db-right-panel {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 52px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Brand Row ─────────────────────────────────────────────── */
+.db-brand-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 56px;
+  animation: dbFadeUp 0.5s ease both;
+}
+
+.db-brand-logo {
+  height: 60px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  /* The SVG is light-colored — renders perfectly on the dark navy background */
+  filter: drop-shadow(0 2px 8px rgba(26, 115, 232, 0.2));
+}
+
+.db-brand-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--db-white);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.db-brand-version {
+  font-size: 11px;
+  color: var(--db-gray-500);
+  margin-top: 2px;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.db-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(26, 115, 232, 0.11);
+  border: 1px solid rgba(26, 115, 232, 0.26);
+  border-radius: 30px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--db-blue-300);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  width: fit-content;
+  animation: dbFadeUp 0.5s 0.08s ease both;
+}
+
+.db-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--db-blue-400);
+  box-shadow: 0 0 8px var(--db-blue-400);
+  animation: dbPulse 2s ease-in-out infinite;
+}
+
+@keyframes dbPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+.db-hero-title {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 44px !important;
+  font-weight: 800 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--db-white) !important;
+  margin-bottom: 18px !important;
+  animation: dbFadeUp 0.5s 0.13s ease both;
+}
+
+.db-hero-title .db-accent {
+  background: linear-gradient(88deg, var(--db-blue-400), var(--db-teal-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.db-hero-subtitle {
+  font-size: 15px;
+  color: var(--db-gray-400);
+  line-height: 1.68;
+  max-width: 410px;
+  margin-bottom: 52px;
+  animation: dbFadeUp 0.5s 0.18s ease both;
+}
+
+/* ── Pipeline Steps ────────────────────────────────────────── */
+.db-steps {
+  display: flex;
+  flex-direction: column;
+  animation: dbFadeUp 0.5s 0.24s ease both;
+}
+
+.db-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.db-step:last-child {
+  border-bottom: none;
+}
+
+.db-step-line {
+  position: absolute;
+  left: 16px;
+  top: 47px;
+  bottom: -1px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(26, 115, 232, 0.5), transparent);
+}
+
+.db-step:last-child .db-step-line {
+  display: none;
+}
+
+.db-step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(26, 115, 232, 0.10);
+  border: 1px solid rgba(26, 115, 232, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.db-step-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--db-gray-100);
+  margin-bottom: 3px;
+}
+
+.db-step-desc {
+  font-size: 12px;
+  color: var(--db-gray-500);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Login Card ────────────────────────────────────────────── */
+.db-login-card {
+  background: var(--db-card-bg) !important;
+  border: 1px solid var(--db-card-border) !important;
+  border-radius: var(--db-radius-card) !important;
+  padding: 40px 36px !important;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 28px 64px rgba(0, 0, 0, 0.55),
+    0 4px 22px rgba(0, 0, 0, 0.3) !important;
+  animation: dbFadeUp 0.5s 0.04s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.db-login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(26, 115, 232, 0.55) 28%,
+      rgba(0, 188, 212, 0.42) 72%,
+      transparent 100%);
+  z-index: 1;
+}
+
+.db-card-header {
+  margin-bottom: 28px;
+}
+
+.db-secure-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--db-teal-400);
+  background: rgba(0, 188, 212, 0.08);
+  border: 1px solid rgba(0, 188, 212, 0.20);
+  border-radius: 20px;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.db-card-title {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--db-white) !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 6px !important;
+}
+
+.db-card-subtitle {
+  font-size: 13px;
+  color: var(--db-gray-400);
+  line-height: 1.52;
+}
+
+/* ── Google Button ─────────────────────────────────────────── */
+.db-btn-google.ant-btn {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--db-radius-btn) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--db-gray-100) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: var(--db-transition) !important;
+  box-shadow: none !important;
+}
+
+.db-btn-google.ant-btn:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ── Or Divider ────────────────────────────────────────────── */
+.db-or-divider.ant-divider {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  margin: 20px 0 !important;
+}
+
+.db-or-divider.ant-divider .ant-divider-inner-text {
+  font-size: 12px !important;
+  color: var(--db-gray-500) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  background: transparent !important;
+  padding: 0 10px !important;
+}
+
+/* ── Auth Tabs ─────────────────────────────────────────────── */
+.db-auth-tabs.ant-tabs {
+  color: var(--db-gray-400);
+}
+
+.db-auth-tabs .ant-tabs-nav {
+  margin-bottom: 20px !important;
+}
+
+.db-auth-tabs .ant-tabs-nav::before {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.db-auth-tabs .ant-tabs-tab {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--db-gray-500) !important;
+  padding: 8px 14px !important;
+  transition: color 0.2s !important;
+}
+
+.db-auth-tabs .ant-tabs-tab:hover {
+  color: var(--db-gray-200) !important;
+}
+
+.db-auth-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--db-blue-300) !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+.db-auth-tabs .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--db-blue-500), var(--db-teal-400)) !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+}
+
+/* ── Form Labels ───────────────────────────────────────────── */
+.db-form .ant-form-item-label>label {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--db-gray-400) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  height: auto !important;
+}
+
+.db-form .ant-form-item {
+  margin-bottom: 16px !important;
+}
+
+.db-form .ant-form-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ── Ant Design Input Overrides ────────────────────────────── */
+.db-input.ant-input,
+.db-input-password .ant-input {
+  background: var(--db-input-bg) !important;
+  border-color: var(--db-input-border) !important;
+  border-radius: var(--db-radius-input) !important;
+  color: var(--db-white) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  padding: 11px 14px !important;
+  transition: var(--db-transition) !important;
+  height: auto !important;
+}
+
+.db-input.ant-input::placeholder,
+.db-input-password .ant-input::placeholder {
+  color: var(--db-gray-600) !important;
+}
+
+.db-input.ant-input:focus,
+.db-input-password .ant-input:focus {
+  border-color: var(--db-input-border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.13) !important;
+  background: rgba(6, 13, 31, 0.85) !important;
+}
+
+.db-input-password.ant-input-affix-wrapper {
+  background: var(--db-input-bg) !important;
+  border-color: var(--db-input-border) !important;
+  border-radius: var(--db-radius-input) !important;
+  padding: 11px 14px !important;
+  transition: var(--db-transition) !important;
+}
+
+.db-input-password.ant-input-affix-wrapper:focus,
+.db-input-password.ant-input-affix-wrapper-focused {
+  border-color: var(--db-input-border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.13) !important;
+}
+
+.db-input-password .ant-input-suffix .anticon {
+  color: var(--db-gray-500) !important;
+  transition: color 0.18s !important;
+}
+
+.db-input-password .ant-input-suffix .anticon:hover {
+  color: var(--db-gray-200) !important;
+}
+
+/* Icon prefix styling */
+.db-input-password .ant-input-prefix,
+.db-input.ant-input-affix-wrapper .ant-input-prefix {
+  color: var(--db-gray-500) !important;
+  margin-right: 10px !important;
+}
+
+/* Fix ant input prefix wrapper for regular input */
+.db-input-wrap.ant-input-affix-wrapper {
+  background: var(--db-input-bg) !important;
+  border-color: var(--db-input-border) !important;
+  border-radius: var(--db-radius-input) !important;
+  padding: 11px 14px !important;
+}
+
+/* ── Fix Chrome Autofill White Background ─────────────────── */
+.db-login-page input:-webkit-autofill,
+.db-login-page input:-webkit-autofill:hover,
+.db-login-page input:-webkit-autofill:focus,
+.db-login-page textarea:-webkit-autofill,
+.db-login-page select:-webkit-autofill {
+  -webkit-text-fill-color: var(--db-white) !important;
+  /* box-shadow: 0 0 0px 1000px var(--db-input-bg) inset !important; */
+  -webkit-box-shadow: 0 0 0px 1000px var(--db-input-bg) inset !important;
+  /* border: 1px solid var(--db-input-border) !important; */
+  transition: background-color 9999s ease-in-out 0s !important;
+}
+
+.db-input-wrap.ant-input-affix-wrapper:focus-within {
+  border-color: var(--db-input-border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.13) !important;
+}
+
+.db-input-wrap .ant-input {
+  background: transparent !important;
+  border: none !important;
+  color: var(--db-white) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.db-input-wrap .ant-input::placeholder {
+  color: var(--db-gray-600) !important;
+}
+
+.db-input-wrap .ant-input-prefix {
+  color: var(--db-gray-500) !important;
+  margin-right: 10px !important;
+}
+
+/* ── Ant Design Form Validation ────────────────────────────── */
+.db-form .ant-form-item-explain-error {
+  font-size: 12px !important;
+  color: #ff7875 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  margin-top: 5px !important;
+}
+
+/* ── Primary Button ────────────────────────────────────────── */
+.db-btn-primary.ant-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: var(--db-radius-btn) !important;
+  border: none !important;
+  background: linear-gradient(135deg, var(--db-blue-500) 0%, var(--db-blue-600) 100%) !important;
+  color: var(--db-white) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: 0 4px 22px var(--db-blue-glow) !important;
+  transition: var(--db-transition) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.db-btn-primary.ant-btn:hover {
+  background: linear-gradient(135deg, #1f7ff0 0%, #1562d8 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 30px rgba(26, 115, 232, 0.48) !important;
+}
+
+.db-btn-primary.ant-btn:active {
+  transform: translateY(0) !important;
+}
+
+.db-btn-primary.ant-btn:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* ── Service Account Teal Button variant ───────────────────── */
+.db-btn-sa.ant-btn {
+  background: linear-gradient(135deg, #00838f 0%, #00bcd4 100%) !important;
+  box-shadow: 0 4px 22px rgba(0, 188, 212, 0.32) !important;
+}
+
+.db-btn-sa.ant-btn:hover {
+  background: linear-gradient(135deg, #009aa8 0%, #12cce0 100%) !important;
+  box-shadow: 0 8px 30px rgba(0, 188, 212, 0.45) !important;
+}
+
+/* ── SA Info Box ───────────────────────────────────────────── */
+.db-sa-info {
+  background: rgba(0, 188, 212, 0.06);
+  border: 1px solid rgba(0, 188, 212, 0.18);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.db-sa-info-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--db-teal-400);
+  margin-bottom: 5px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.db-sa-info-desc {
+  font-size: 12px;
+  color: var(--db-gray-400);
+  line-height: 1.56;
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+}
+
+/* ── Card Footer ───────────────────────────────────────────── */
+.db-card-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.db-footer-text {
+  font-size: 12px;
+  color: var(--db-gray-500);
+  line-height: 1.6;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.db-footer-link {
+  color: var(--db-blue-400);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.db-footer-link:hover {
+  color: var(--db-blue-300);
+}
+
+.db-signup-link {
+  font-weight: 600;
+  color: var(--db-teal-400) !important;
+}
+
+.db-signup-link:hover {
+  color: var(--db-teal-500) !important;
+  text-decoration: underline;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes dbFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .db-login-page {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .db-left-panel {
+    padding: 48px 28px 28px;
+    flex: none;
+  }
+
+  .db-panel-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.07), transparent);
+  }
+
+  .db-right-panel {
+    flex: none;
+    padding: 32px 24px 52px;
+  }
+
+  .db-hero-title {
+    font-size: 30px !important;
+  }
+
+  .db-steps {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+.batch-overview-container {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+.batch-overview-main {
+  flex: 1;
+  margin-right: 320px;
+}
+
+.selected-row {
+  background: rgba(59, 109, 17, 0.08) !important;
+}
+
+.selected-row:hover {
+  background: rgba(59, 109, 17, 0.12) !important;
+}
+
+/* Table styling */
+.ant-table-wrapper .ant-table {
+  /* background: #fff; */
+}
+
+.ant-table-thead > tr > th {
+  background: #F5F7FA;
+  font-weight: 600;
+  font-size: 12px;
+  color: #6B829A;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.ant-table-tbody > tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
